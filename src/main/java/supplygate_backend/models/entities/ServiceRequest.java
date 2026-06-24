@@ -1,6 +1,12 @@
 package supplygate_backend.models.entities;
 
+
+import jakarta.persistence.Entity;
+import org.springframework.data.annotation.Id;
+import org.springframework.stereotype.Repository;
+
 public class ServiceRequest {
+
    int id;
    int company_id;
    int serviceType_id;
@@ -24,10 +30,10 @@ public class ServiceRequest {
       this.id = id;
    }
 
-   public int get_companyID(){
+   public int getCompanyID(){
       return this.company_id;
    }
-   public void set_companyID(int company_id){
+   public void setCompanyID(int company_id){
       this.company_id = company_id;
    }
 

@@ -4,16 +4,26 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import supplygate_backend.models.dto.serviceType_dto.UpdateServiceTypeDTO;
+import supplygate_backend.models.entities.Company;
+import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.security.JWT_security;
 import supplygate_backend.service.company.Dashboard_service;
+import supplygate_backend.service.company.ServiceType_service;
 
 
 import java.sql.SQLException;
+import java.util.Arrays;
 
 @RestController
 @RequestMapping("/api/company")
 public class Company_Controller {
 	JWT_security jwtService = new JWT_security();
+	private final ServiceType_service serviceType_S;
+
+	public Company_Controller(ServiceType_service serviceType_S){
+		this.serviceType_S = serviceType_S;
+	}
 
 	@GetMapping("/dashboard")
 	public ResponseEntity<?> dashboard(HttpServletRequest request) throws SQLException {
@@ -38,9 +48,24 @@ public class Company_Controller {
 		return null;
 	}
 
-	@PostMapping("/service-types")
-	public ResponseEntity<?> serviceTypes() throws SQLException {
-		return null;
+	@GetMapping("/service-types/get-service-types")
+	public ResponseEntity<?> serviceTypes_G(HttpServletRequest request) throws SQLException {
+
+		return ResponseEntity.ok(serviceType_S.getAll(request));
+	}
+
+	@PatchMapping("/service-types/update-service-type/{id}")
+	public ResponseEntity<?> serviceTypes_P(HttpServletRequest request, @PathVariable(name="id") int id, @RequestBody UpdateServiceTypeDTO dto) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		Company company =  new Company(company_id, null, null, null);
+		ServiceType newType = new ServiceType();
+		newType.setId(id);
+		newType.setCompany(company);
+		newType.setName(dto.getName());
+		newType.setDescription(dto.getDescription());
+
+
+		return ResponseEntity.ok(serviceType_S.updateServiceType(newType));
 	}
 	//CONSERTAR NOME DESSA URL NO REACT/FRONT
 	@PostMapping("/service-requests")

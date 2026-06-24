@@ -32,8 +32,8 @@ public class JWT_security {
 	public String generateToken_supplier(Supplier supplier) {
 		return JWT.create()
 				.withSubject("supplier")
-				.withClaim("id", supplier.getID())
-				.withClaim("company_id", supplier.get_companyID())
+				.withClaim("id", supplier.getId())
+				.withClaim("company_id", supplier.getCompanyId())
 				.withClaim("role_id", supplier.get_roleID())
 				.withClaim("name", supplier.get_name())
 				.withClaim("email", supplier.get_email())

@@ -17,17 +17,17 @@ public class Supplier {
       this.password = password;
    }
 
-   public int getID(){
+   public int getId(){
       return this.id;
    }
-   public void setID(int id){
+   public void setId(int id){
       this.id = id;
    }
 
-   public int get_companyID(){ 
+   public int getCompanyId(){
       return this.company_id;
    }
-   public void set_companyID(int company_id){
+   public void setCompany_id(int company_id){
       this.company_id = company_id;
    }
 

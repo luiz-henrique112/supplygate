@@ -1,16 +1,26 @@
 package supplygate_backend.models.entities;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "companies")
 public class Company {
-   int id;
-   String email;
-   String name;
-   String password;
+   @Id
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   private int id;
+   private String email;
+   private String name;
+   private String password;
 
    public Company(int id, String name, String email, String password){
       this.id = id;
       this.name = name;
       this.email = email;
       this.password = password;
+   }
+
+   public Company(){
+
    }
 
    public int getID(){

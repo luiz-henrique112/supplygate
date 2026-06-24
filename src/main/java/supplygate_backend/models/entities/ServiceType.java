@@ -1,43 +1,66 @@
 package supplygate_backend.models.entities;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "servicetypes")
 public class ServiceType {
-   int id;
-   int company_id;
+
+   @Id
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   private int id;
+
+   @ManyToOne
+   @JoinColumn(name = "company_id")
+   private Company company;
+
    String name;
    String description;
 
-   public ServiceType(int id, int company_id, String name, String description){
-      this.id = id;
-      this.company_id = company_id;
-      this.name = name;
-      this.description = description;
+   public ServiceType(){
+
    }
 
-   public int getID(){
+   public ServiceType(int id,
+                      Company company,
+                      String name,
+                      String description){
+       this.id = id;
+       this.company = company;
+       this.name = name;
+       this.description = description;
+   }
+
+   public int getId(){
       return this.id;
    }
-   public void setID(int id){
+   public void setId(int id){
       this.id = id;
    }
 
-   public int get_companyID(){
-      return this.company_id;
+  public int getCompanyId(){
+      return company.getID();
    }
-   public void set_companyID(int company_id){
-      this.company_id = company_id;
+   public void setCompanyID(int company_id){
+      company.setID(company_id);
    }
 
-   public String get_name(){
+   public String getName(){
       return this.name;
    }
-   public void set_name(String name){
+   public void setName(String name){
       this.name = name;
    }
 
-   public String get_description(){
-      return this.description;
+   public String getDescription(){
+      return description;
    }
-   public void set_description(String description){
+   public void setDescription(String description){
       this.description = description;
    }
+
+   public Company getCompany() {
+      return company;
+   }
+   public void setCompany(Company newCompany) { company = newCompany;}
 }

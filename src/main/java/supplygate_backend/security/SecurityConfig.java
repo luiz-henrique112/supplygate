@@ -3,6 +3,7 @@ package supplygate_backend.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -27,9 +28,16 @@ public class SecurityConfig {
 				.formLogin(form -> form.disable())
 				.httpBasic(basic -> basic.disable())
 				.cors(Customizer.withDefaults())
-				.authorizeHttpRequests(auth -> auth
-						.requestMatchers("/api/login").permitAll()
-						.anyRequest().authenticated()
+				.authorizeHttpRequests(auth -> {
+							auth.requestMatchers("/api/login")
+									.permitAll()
+									.anyRequest().authenticated();
+
+							/*auth.requestMatchers(HttpMethod.OPTIONS)
+									.permitAll()
+									.anyRequest()
+									.authenticated();*/
+						}
 				)
 				.addFilterBefore(
 						new AuthFilter(),

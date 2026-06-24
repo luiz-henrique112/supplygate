@@ -39,8 +39,8 @@ public class Supplier_data_manipulation {
 						String email = rs.getString("email");
 						String password = rs.getString("password");
 
-						supplier_data.setID(id);
-						supplier_data.set_companyID(company_id);
+						supplier_data.setId(id);
+						supplier_data.setCompany_id(company_id);
 						supplier_data.set_roleID(role_id);
 						supplier_data.set_name(name);
 						supplier_data.set_email(email);
