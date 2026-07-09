@@ -29,6 +29,10 @@ public class Login_DTO {
 		return password;
 	}
 
+	public void setUserType(String userType) {
+		this.userType = userType;
+	}
+
 	public String getUserType(){
 		return userType;
 	}

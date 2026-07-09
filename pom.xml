@@ -41,6 +41,12 @@
             <version>3.2.5</version>
         </dependency>
 
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <!-- JDBC -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -107,7 +113,7 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
                     <source>21</source>
-                    <target>21oi </target>
+                    <target>21 </target>
                 </configuration>
             </plugin>
         </plugins>
