@@ -471,3 +471,6 @@ Conceitos já aplicados ou em estudo:
 - exceptions globais
 - isolamento multiempresa por token
 - separação de responsabilidades
+
+
+Testes também começaram a ser escritos, ainda virão mais.
