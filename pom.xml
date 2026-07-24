@@ -22,6 +22,7 @@
 
     <dependencies>
 
+
         <!-- WEB / REST -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
@@ -91,6 +92,11 @@
             <groupId>io.github.cdimascio</groupId>
             <artifactId>java-dotenv</artifactId>
             <version>5.2.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.httpcomponents.client5</groupId>
+            <artifactId>httpclient5</artifactId>
+            <scope>test</scope>
         </dependency>
 
         <!-- 🧪 TESTES (JÁ INCLUI JUNIT + MOCKITO) -->

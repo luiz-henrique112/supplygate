@@ -31,11 +31,7 @@ public class ExistsInDB_validator {
 			throw new ElementNotFound("Element not found");
 		}
 
-		//!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=
-		//!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=
-		//    FAZER ESSA ANOTAÇÃO VIRAR UNIVERSAL/ PARA TODAS AS ENTIDADES
-		//!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=
-		//!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=!=
+
 	}
 
 	private static Optional<?> getObject(JoinPoint joinPoint, Object repo) throws NoSuchMethodException, IllegalAccessException, InvocationTargetException {

@@ -11,7 +11,9 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
+import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import supplygate_backend.models.dto.Login_DTO;
+import supplygate_backend.models.dto.serviceType_dto.UpdateServiceTypeDTO;
 import supplygate_backend.models.entities.Company;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.repository.service.ServiceType_repository;
@@ -38,6 +40,9 @@ class CompanyE2ETest {
 
 	@BeforeEach
 	void setup(){
+		restReq.getRestTemplate().setRequestFactory(
+				new HttpComponentsClientHttpRequestFactory()
+		);
 		token = authenticate();
 	}
 
@@ -51,13 +56,33 @@ class CompanyE2ETest {
 				new ParameterizedTypeReference<Map<String, ServiceType>>() {}
 		);
 
-
 		List<ServiceType> lista = new ArrayList<>(resp.getBody().values());
 
 		for(ServiceType service : lista){
 			System.out.println("\n\n Service type:\n" + service.getName() + "\n" + service.getDescription());
 		}
 		assertThat(!resp.getBody().isEmpty());
+	}
+
+	@Test
+	@DisplayName("Testando a validação que primeiro vê se existe antes de dar update")
+	void testarValidacaoUpdateST(){
+		UpdateServiceTypeDTO dto = new UpdateServiceTypeDTO();
+
+		dto.setName("");
+		dto.setDescription("");
+		dto.setCompany_id(1);
+
+		ResponseEntity<ServiceType> resp = restReq.exchange(
+				"/api/company/service-types/update-service-type/2",
+				HttpMethod.PATCH,
+				httpWithToken(dto),
+				ServiceType.class
+		);
+
+
+
+		assertThat(resp.getStatusCode()).as("A verificacao se primeiro existe pra depois atualizar falhou").isEqualTo(HttpStatus.NOT_FOUND);
 	}
 
 	private String authenticate() {
