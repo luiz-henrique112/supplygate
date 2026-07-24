@@ -43,6 +43,7 @@ class CompanyE2ETest {
 		restReq.getRestTemplate().setRequestFactory(
 				new HttpComponentsClientHttpRequestFactory()
 		);
+
 		token = authenticate();
 	}
 
@@ -57,7 +58,6 @@ class CompanyE2ETest {
 		);
 
 		List<ServiceType> lista = new ArrayList<>(resp.getBody().values());
-
 		for(ServiceType service : lista){
 			System.out.println("\n\n Service type:\n" + service.getName() + "\n" + service.getDescription());
 		}
@@ -68,7 +68,6 @@ class CompanyE2ETest {
 	@DisplayName("Testando a validação que primeiro vê se existe antes de dar update")
 	void testarValidacaoUpdateST(){
 		UpdateServiceTypeDTO dto = new UpdateServiceTypeDTO();
-
 		dto.setName("");
 		dto.setDescription("");
 		dto.setCompany_id(1);
@@ -79,8 +78,6 @@ class CompanyE2ETest {
 				httpWithToken(dto),
 				ServiceType.class
 		);
-
-
 
 		assertThat(resp.getStatusCode()).as("A verificacao se primeiro existe pra depois atualizar falhou").isEqualTo(HttpStatus.NOT_FOUND);
 	}
@@ -93,7 +90,6 @@ class CompanyE2ETest {
 		dto.setUserType("COMPANY");
 
 		ResponseEntity<Void> resp = restReq.postForEntity("/api/login", dto, Void.class);
-
 
 		return resp.getHeaders()
 				.get("Set-Cookie")
