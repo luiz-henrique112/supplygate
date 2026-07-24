@@ -1,15 +1,15 @@
 # Maven
- target/
+target/
 
- # Credenciais e configurações sensíveis
+
  .env
- src/main/resources/application.properties
+src/main/resources/application.properties
 
  # IDEs
- .idea/
- *.iml
- .vscode/
+.idea/
+*.iml
+.vscode/
 
  # Sistema
- .DS_Store
- Thumbs.db
+.DS_Store
+Thumbs.db

@@ -4,6 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import supplygate_backend.models.dto.serviceType_dto.CreateServiceTypeDTO;
 import supplygate_backend.models.dto.serviceType_dto.UpdateServiceTypeDTO;
 import supplygate_backend.models.entities.Company;
 import supplygate_backend.models.entities.ServiceType;
@@ -58,14 +59,24 @@ public class Company_Controller {
 	public ResponseEntity<?> serviceTypes_P(HttpServletRequest request, @PathVariable(name="id") int id, @RequestBody UpdateServiceTypeDTO dto) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		Company company =  new Company(company_id, null, null, null);
-		ServiceType newType = new ServiceType();
-		newType.setId(id);
-		newType.setCompany(company);
-		newType.setName(dto.getName());
-		newType.setDescription(dto.getDescription());
+		ServiceType updatedType = new ServiceType(0,
+				company,
+				dto.getName(),
+				dto.getDescription());
 
+		return ResponseEntity.ok(serviceType_S.updateServiceType(updatedType));
+	}
 
-		return ResponseEntity.ok(serviceType_S.updateServiceType(newType));
+	@PostMapping("/service-types/create-service-type")
+	public ResponseEntity<?> create_serviceType(CreateServiceTypeDTO dto, HttpServletRequest request){
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		Company company =  new Company(company_id, null, null, null);
+		ServiceType newType = new ServiceType(0,
+												company,
+												dto.getName(),
+												dto.getDescription());
+
+		return ResponseEntity.ok(serviceType_S.createServiceType(newType));
 	}
 	//CONSERTAR NOME DESSA URL NO REACT/FRONT
 	@PostMapping("/service-requests")

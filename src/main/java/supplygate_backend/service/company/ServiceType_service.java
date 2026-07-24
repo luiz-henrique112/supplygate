@@ -35,7 +35,13 @@ public class ServiceType_service {
 	}
 
 	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_id")
-	public ServiceType updateServiceType(ServiceType newType){
+	public ServiceType updateServiceType(ServiceType updatedType){
+		ServiceType serviceType = repo.save(updatedType);
+		return serviceType;
+	}
+	//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+	// VERIFICAR POSSIBILIDADE DE
+	public ServiceType createServiceType(ServiceType newType){
 		ServiceType serviceType = repo.save(newType);
 		return serviceType;
 	}
