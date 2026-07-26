@@ -4,8 +4,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import supplygate_backend.models.dto.serviceType_dto.CreateServiceTypeDTO;
-import supplygate_backend.models.dto.serviceType_dto.UpdateServiceTypeDTO;
+import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
 import supplygate_backend.models.entities.Company;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.security.JWT_security;
@@ -14,7 +13,6 @@ import supplygate_backend.service.company.ServiceType_service;
 
 
 import java.sql.SQLException;
-import java.util.Arrays;
 
 @RestController
 @RequestMapping("/api/company")
@@ -55,26 +53,20 @@ public class Company_Controller {
 		return ResponseEntity.ok(serviceType_S.getAll(request));
 	}
 
-	@PatchMapping("/service-types/update-service-type/{id}")
-	public ResponseEntity<?> serviceTypes_P(HttpServletRequest request, @PathVariable(name="id") int id, @RequestBody UpdateServiceTypeDTO dto) throws SQLException {
+	@PutMapping("/service-types/update-service-type/{id}")
+	public ResponseEntity<?> serviceTypes_P(HttpServletRequest request, @PathVariable(name="id") int id, @RequestBody ServiceTypeDTO dto) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
-		Company company =  new Company(company_id, null, null, null);
-		ServiceType updatedType = new ServiceType(0,
-				company,
-				dto.getName(),
-				dto.getDescription());
+		dto.setId(id);
+		ServiceType updatedType = Converter.toServiceType(dto, company_id);
 
 		return ResponseEntity.ok(serviceType_S.updateServiceType(updatedType));
 	}
 
 	@PostMapping("/service-types/create-service-type")
-	public ResponseEntity<?> create_serviceType(CreateServiceTypeDTO dto, HttpServletRequest request){
+	public ResponseEntity<?> create_serviceType(ServiceTypeDTO dto, HttpServletRequest request){
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
-		Company company =  new Company(company_id, null, null, null);
-		ServiceType newType = new ServiceType(0,
-												company,
-												dto.getName(),
-												dto.getDescription());
+		dto.setId(0);
+		ServiceType newType = Converter.toServiceType(dto, company_id);
 
 		return ResponseEntity.ok(serviceType_S.createServiceType(newType));
 	}
@@ -103,5 +95,25 @@ public class Company_Controller {
 	public ResponseEntity<?> newServiceRequest() throws SQLException {
 		return null;
 	}
+
+}
+
+class Converter{
+	public Converter(){
+
+	}
+
+	public static ServiceType toServiceType(ServiceTypeDTO dto, int company_id){
+		Company company =  new Company(company_id, null, null, null);
+		ServiceType convertedType = new ServiceType();
+
+		convertedType.setName(dto.getName());
+		convertedType.setDescription(dto.getDescription());
+		convertedType.setCompany(company);
+		convertedType.setId(dto.getId());
+
+		return convertedType;
+	}
+
 
 }

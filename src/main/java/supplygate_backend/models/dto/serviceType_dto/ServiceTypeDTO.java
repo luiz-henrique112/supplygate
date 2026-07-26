@@ -1,13 +1,13 @@
 package supplygate_backend.models.dto.serviceType_dto;
 
 
-public class UpdateServiceTypeDTO {
+public class ServiceTypeDTO {
 	private int company_id;
 	private int id;
 	private String name;
 	private String description;
 
-	public UpdateServiceTypeDTO() {}
+	public ServiceTypeDTO() {}
 
 	public String getName() { return name; }
 	public void setName(String name) { this.name = name; }

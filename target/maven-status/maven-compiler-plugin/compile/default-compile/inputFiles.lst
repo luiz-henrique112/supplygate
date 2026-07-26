@@ -5,7 +5,6 @@ C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\repository\ConnectionDB.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\models\dto\service_dto\Service_register_DTO.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\repository\service_DB_manipulation\ServiceType_data_manipulation.java
-C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\models\dto\serviceType_dto\ServiceType_register_DTO.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\models\dto\role_dto\Role_register_DTO.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\security\AuthService.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\service\company\ServiceType_service.java
@@ -18,7 +17,7 @@ C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\rules\exceptions\AuthenticationFailedException.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\security\CorsConfig.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\models\entities\Supplier.java
-C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\models\dto\serviceType_dto\UpdateServiceTypeDTO.java
+C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\models\dto\serviceType_dto\ServiceTypeDTO.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\rules\validators\ExistsInDB_validator.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\models\dto\supplier_dto\Supplier_register_DTO.java
 C:\Users\luizz\OneDrive - Instituição Adventista de Ensino\Luiz\java-projects\supplygate\backend_supplygate\src\main\java\supplygate_backend\models\dto\service_dto\Service_response_DTO.java

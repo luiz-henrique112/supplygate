@@ -3,7 +3,6 @@ package supplygate_backend.service.company;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
-import supplygate_backend.models.dto.serviceType_dto.UpdateServiceTypeDTO;
 import supplygate_backend.models.entities.ServiceType;
 //import supplygate_backend.repository.service_DB_manipulation.ServiceType_data_manipulation;
 import supplygate_backend.repository.service.ServiceType_repository;

@@ -13,7 +13,7 @@ import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import supplygate_backend.models.dto.Login_DTO;
-import supplygate_backend.models.dto.serviceType_dto.UpdateServiceTypeDTO;
+import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
 import supplygate_backend.models.entities.Company;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.repository.service.ServiceType_repository;
@@ -67,14 +67,14 @@ class CompanyE2ETest {
 	@Test
 	@DisplayName("Testando a validação que primeiro vê se existe antes de dar update")
 	void testarValidacaoUpdateST(){
-		UpdateServiceTypeDTO dto = new UpdateServiceTypeDTO();
+		ServiceTypeDTO dto = new ServiceTypeDTO();
 		dto.setName("");
 		dto.setDescription("");
 		dto.setCompany_id(1);
 
 		ResponseEntity<ServiceType> resp = restReq.exchange(
 				"/api/company/service-types/update-service-type/2",
-				HttpMethod.PATCH,
+				HttpMethod.PUT,
 				httpWithToken(dto),
 				ServiceType.class
 		);
