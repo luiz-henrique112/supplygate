@@ -17,6 +17,8 @@ public interface ServiceType_repository extends JpaRepository<ServiceType, Long>
 
 		Optional<ServiceType> findByIdAndCompany_id(int id, int company_id);
 
+		void deleteById(int id);
+
 		boolean existsByIdAndCompany_id(int id, int company_id);
 
 }

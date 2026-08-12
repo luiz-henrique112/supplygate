@@ -3,6 +3,7 @@ package supplygate_backend.service.company;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import supplygate_backend.models.entities.ServiceType;
 //import supplygate_backend.repository.service_DB_manipulation.ServiceType_data_manipulation;
 import supplygate_backend.repository.service.ServiceType_repository;
@@ -43,6 +44,13 @@ public class ServiceType_service {
 	public ServiceType createServiceType(ServiceType newType){
 		ServiceType serviceType = repo.save(newType);
 		return serviceType;
+	}
+
+	@Transactional
+	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_id")
+	public void deleteServiceType(ServiceType serviceType){
+		int id = serviceType.getId();
+		repo.deleteById(id);
 	}
 
 //	public Map<String, Map<Integer, ServiceType>> getServiceTypes(int company_id) throws SQLException {

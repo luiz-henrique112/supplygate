@@ -30,8 +30,6 @@ public class ExistsInDB_validator {
 		if(element.isEmpty()){
 			throw new ElementNotFound("Element not found");
 		}
-
-
 	}
 
 	private static Optional<?> getObject(JoinPoint joinPoint, Object repo) throws NoSuchMethodException, IllegalAccessException, InvocationTargetException {

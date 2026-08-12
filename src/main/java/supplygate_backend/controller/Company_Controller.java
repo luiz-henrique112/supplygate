@@ -1,6 +1,7 @@
 package supplygate_backend.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -53,6 +54,15 @@ public class Company_Controller {
 		return ResponseEntity.ok(serviceType_S.getAll(request));
 	}
 
+	@PostMapping("/service-types/create-service-type")
+	public ResponseEntity<?> create_serviceType(@RequestBody ServiceTypeDTO dto, HttpServletRequest request){
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		dto.setId(0);
+		ServiceType newType = Converter.toServiceType(dto, company_id);
+
+		return ResponseEntity.ok(serviceType_S.createServiceType(newType));
+	}
+
 	@PutMapping("/service-types/update-service-type/{id}")
 	public ResponseEntity<?> serviceTypes_P(HttpServletRequest request, @PathVariable(name="id") int id, @RequestBody ServiceTypeDTO dto) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
@@ -62,13 +72,19 @@ public class Company_Controller {
 		return ResponseEntity.ok(serviceType_S.updateServiceType(updatedType));
 	}
 
-	@PostMapping("/service-types/create-service-type")
-	public ResponseEntity<?> create_serviceType(ServiceTypeDTO dto, HttpServletRequest request){
-		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
-		dto.setId(0);
-		ServiceType newType = Converter.toServiceType(dto, company_id);
 
-		return ResponseEntity.ok(serviceType_S.createServiceType(newType));
+	@DeleteMapping("/service-types/delete-service-type/{id}")
+	public ResponseEntity<?> delete_serviceType(HttpServletRequest request, @PathVariable(name = "id") int id){
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		Company company = new Company();
+		company.setID(company_id);
+		ServiceType serviceType = new ServiceType();
+		serviceType.setId(id);
+		serviceType.setCompany(company);
+
+		serviceType_S.deleteServiceType(serviceType);
+
+		return ResponseEntity.noContent().build();
 	}
 	//CONSERTAR NOME DESSA URL NO REACT/FRONT
 	@PostMapping("/service-requests")
