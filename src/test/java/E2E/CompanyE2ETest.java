@@ -3,9 +3,7 @@ package E2E;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
@@ -26,6 +24,8 @@ import java.util.Map;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, classes = supplygate_backend.SupplygateBackendApplication.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class CompanyE2ETest {
 	@Autowired
 	private TestRestTemplate restReq;
@@ -37,6 +37,7 @@ class CompanyE2ETest {
 	private Company_repository C_repo;
 
 	private String token;
+	private Integer id;
 
 	@BeforeEach
 	void setup(){
@@ -48,6 +49,65 @@ class CompanyE2ETest {
 	}
 
 	@Test
+	@Order(1)
+	@DisplayName("Criando ST")
+	void testCriacaoST(){
+		ServiceTypeDTO dto = new ServiceTypeDTO();
+		dto.setName("Testes automatizados");
+		dto.setDescription("Testes automatizados");
+		dto.setCompany_id(1);
+
+		ResponseEntity<ServiceType> resp = restReq.exchange(
+				"/api/company/service-types/create-service-type",
+				HttpMethod.POST,
+				httpWithToken(dto),
+				ServiceType.class
+		);
+
+		ServiceType newType = resp.getBody();
+		id = newType.getId();
+
+		assertThat(resp.getStatusCode()).as("Não criou o ST").isEqualTo(HttpStatus.OK);
+	}
+
+	@Test
+	@Order(2)
+	@DisplayName("Update no ST")
+	void testUpdateST(){
+		ServiceTypeDTO dto = new ServiceTypeDTO();
+		dto.setName("TESTE ATUALIZADO");
+		dto.setDescription("TESTE ATUALIZADO");
+		dto.setCompany_id(1);
+		String url = "/api/company/service-types/update-service-type/" + id.toString();
+
+		ResponseEntity<ServiceType> resp = restReq.exchange(
+				url,
+				HttpMethod.PUT,
+				httpWithToken(dto),
+				ServiceType.class
+		);
+
+		assertThat(resp.getStatusCode()).as("Erro no update").isEqualTo(HttpStatus.OK);
+	}
+
+	@Test
+	@Order(4)
+	@DisplayName("Deletando ST")
+	void testDeleteST(){
+		String url = "/api/company/service-types/delete-service-type/" + id.toString();
+
+		ResponseEntity<ServiceType> resp = restReq.exchange(
+				url,
+				HttpMethod.DELETE,
+				httpWithToken(null),
+				ServiceType.class
+		);
+
+		assertThat(resp.getStatusCode()).as("Erro ao deletar").isEqualTo(HttpStatus.NO_CONTENT);
+	}
+
+	@Test
+	@Order(3)
 	@DisplayName("Pegando Service Type")
 	void pegarServiceType(){
 		ResponseEntity<Map<String, ServiceType>> resp = restReq.exchange(
@@ -64,7 +124,10 @@ class CompanyE2ETest {
 		assertThat(!resp.getBody().isEmpty());
 	}
 
+
+
 	@Test
+	@Order(5)
 	@DisplayName("Testando a validação que primeiro vê se existe antes de dar update")
 	void testarValidacaoUpdateST(){
 		ServiceTypeDTO dto = new ServiceTypeDTO();
