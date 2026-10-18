@@ -21,6 +21,7 @@ supplygate_backend\models\dto\Token_DTO.class
 supplygate_backend\repository\ConnectionDB.class
 supplygate_backend\service\company\ServiceRequest_service.class
 supplygate_backend\repository\TestConnection.class
+supplygate_backend\repository\user\Supplier_repository.class
 supplygate_backend\service\supplier\SupplierService.class
 supplygate_backend\security\AuthService.class
 supplygate_backend\controller\GlobalExceptionHandler.class
@@ -45,7 +46,6 @@ supplygate_backend\models\entities\Company.class
 supplygate_backend\rules\exceptions\InvalidCredentials.class
 supplygate_backend\models\dto\company_dto\Dashboard_DTO.class
 supplygate_backend\service\user\UserService.class
-supplygate_backend\repository\user_DB_manipulation\Supplier_data_manipulation.class
 supplygate_backend\models\dto\role_dto\Role_register_DTO.class
 supplygate_backend\models\entities\Application.class
 supplygate_backend\models\dto\Login_DTO.class

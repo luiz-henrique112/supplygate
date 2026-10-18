@@ -3,6 +3,7 @@ package supplygate_backend.rules.validators;
 import org.aspectj.lang.JoinPoint;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.Before;
+import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
 import supplygate_backend.models.entities.ServiceType;

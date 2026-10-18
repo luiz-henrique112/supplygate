@@ -1,17 +1,35 @@
 package supplygate_backend.models.entities;
 
+import jakarta.persistence.*;
+
+import java.util.Set;
+
+
+@Entity
+@Table(name = "suppliers")
 public class Supplier {
-   int id;
-   int company_id;
-   int role_id;
+   @Id
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   private int id;
+
+   @ManyToOne
+   @JoinColumn(name = "company_id")
+   private Company company;
+
+   @ManyToMany
+   @JoinTable(
+           name = "supplier_roles",
+           joinColumns = @JoinColumn(name = "supplier_id"),
+           inverseJoinColumns = @JoinColumn(name = "role_id"))
+   private Set<Role> roles;
    String name;
    String email;
    String password;
 
-   public Supplier (int id, int company_id, int role_id, String name, String email, String password){
+   public Supplier (int id, Set<Role> roles, Company company, String name, String email, String password){
       this.id = id;
-      this.company_id = company_id;
-      this.role_id = role_id;
+      this.company = company;
+      this.roles = roles;
       this.name = name;
       this.email = email;
       this.password = password;
@@ -24,35 +42,36 @@ public class Supplier {
       this.id = id;
    }
 
+   public Company getCompany() {
+      return this.company;
+   }
+
+   public void setCompany(Company company) {
+      this.company = company;
+   }
+
    public int getCompanyId(){
-      return this.company_id;
+      return this.company.getId();
    }
    public void setCompany_id(int company_id){
-      this.company_id = company_id;
+      this.company.setId(company_id);
    }
 
-   public int get_roleID(){
-      return this.role_id;
-   }
-   public void set_roleID(int role_id){
-      this.role_id = role_id;
-   }
-
-   public String get_name(){
+   public String getName(){
       return this.name;
    }
    public void set_name(String name){
       this.name = name;
    }
    
-   public String get_email(){
+   public String getEmail(){
       return this.email;
    }
    public void set_email(String email){
       this.email = email;
    }
 
-   public String get_password(){
+   public String getPassword(){
       return this.password;
    }
    public void set_password(String password){

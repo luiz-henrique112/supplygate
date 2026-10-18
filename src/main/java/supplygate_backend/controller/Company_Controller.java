@@ -1,7 +1,6 @@
 package supplygate_backend.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -77,7 +76,7 @@ public class Company_Controller {
 	public ResponseEntity<?> delete_serviceType(HttpServletRequest request, @PathVariable(name = "id") int id){
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		Company company = new Company();
-		company.setID(company_id);
+		company.setId(company_id);
 		ServiceType serviceType = new ServiceType();
 		serviceType.setId(id);
 		serviceType.setCompany(company);

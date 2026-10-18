@@ -7,7 +7,7 @@ import supplygate_backend.models.entities.Company;
 import supplygate_backend.models.entities.Supplier;
 import supplygate_backend.repository.user.Company_repository;
 import supplygate_backend.repository.user_DB_manipulation.CompanyOPS_data_manipulation;
-import supplygate_backend.repository.user_DB_manipulation.Supplier_data_manipulation;
+/*import supplygate_backend.repository.user_DB_manipulation.Supplier_data_manipulation;*/
 import supplygate_backend.rules.exceptions.InvalidCredentials;
 
 import java.sql.SQLException;
@@ -28,7 +28,7 @@ public class AuthService {
 
 		return switch (login.getUserType()) {
 
-			case "SUPPLIER" -> loginSupplier(login);
+			/*case "SUPPLIER" -> loginSupplier(login);*/
 
 			case "COMPANY" -> loginCompany(login);
 
@@ -36,7 +36,7 @@ public class AuthService {
 		};
 	}
 
-	private Map<String, String> loginSupplier(Login_DTO login) throws SQLException {
+	/*private Map<String, String> loginSupplier(Login_DTO login) throws SQLException {
 
 		Supplier_data_manipulation supplierData = new Supplier_data_manipulation();
 
@@ -57,7 +57,7 @@ public class AuthService {
 				"token", token,
 				"userType", "supplier"
 		);
-	}
+	}*/
 
 	private Map<String, String> loginCompany(Login_DTO login) throws SQLException {
 

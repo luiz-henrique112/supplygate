@@ -7,10 +7,6 @@ import supplygate_backend.repository.ConnectionDB;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class CompanyOPS_data_manipulation {
 	public Company company_data = new Company(0, null, null, null);
@@ -35,7 +31,7 @@ public class CompanyOPS_data_manipulation {
 						String email = rs.getString("email");
 						String password = rs.getString("password");
 
-						company_data.setID(id);
+						company_data.setId(id);
 						company_data.set_name(name);
 						company_data.set_email(email);
 						company_data.set_password(password);

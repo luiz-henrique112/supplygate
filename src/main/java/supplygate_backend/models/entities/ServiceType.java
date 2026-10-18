@@ -2,6 +2,8 @@ package supplygate_backend.models.entities;
 
 import jakarta.persistence.*;
 
+import java.util.Set;
+
 @Entity
 @Table(name = "servicetypes")
 public class ServiceType {
@@ -17,16 +19,25 @@ public class ServiceType {
    String name;
    String description;
 
+    @ManyToMany
+    @JoinTable(
+            name = "serviceType_roles",
+            joinColumns = @JoinColumn(name = "serviceType_id"),
+            inverseJoinColumns = @JoinColumn(name = "role_id"))
+    private Set<Role> roles;
+
    public ServiceType(){
 
    }
 
    public ServiceType(int id,
                       Company company,
+                      Set<Role> roles,
                       String name,
                       String description){
        this.id = id;
        this.company = company;
+       this.roles = roles;
        this.name = name;
        this.description = description;
    }
@@ -39,10 +50,10 @@ public class ServiceType {
    }
 
   public int getCompanyId(){
-      return company.getID();
+      return company.getId();
    }
-   public void setCompanyID(int company_id){
-      company.setID(company_id);
+   public void setCompanyId(int company_id){
+      company.setId(company_id);
    }
 
    public String getName(){

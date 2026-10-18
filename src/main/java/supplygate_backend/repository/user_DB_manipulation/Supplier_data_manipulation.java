@@ -1,3 +1,4 @@
+/*
 package supplygate_backend.repository.user_DB_manipulation;
 
 import supplygate_backend.rules.exceptions.InvalidCredentials;
@@ -9,7 +10,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 
 public class Supplier_data_manipulation {
-		public Supplier supplier_data = new Supplier(
+		public Supplier supplier_data = new Supplier(*/
+/**//*
+
 				0,
 				0,
 				0,
@@ -65,3 +68,4 @@ public class Supplier_data_manipulation {
 		return supplier_data;
 	}
 }
+*/
