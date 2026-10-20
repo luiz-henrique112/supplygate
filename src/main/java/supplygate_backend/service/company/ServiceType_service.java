@@ -1,16 +1,12 @@
 package supplygate_backend.service.company;
 
 import jakarta.servlet.http.HttpServletRequest;
-import org.springframework.http.HttpMethod;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.*;
 import supplygate_backend.models.entities.ServiceType;
-//import supplygate_backend.repository.service_DB_manipulation.ServiceType_data_manipulation;
 import supplygate_backend.repository.service.ServiceType_repository;
-import supplygate_backend.repository.user_DB_manipulation.CompanyOPS_data_manipulation;
 import supplygate_backend.rules.annotations.ExistsInDB;
 
-import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

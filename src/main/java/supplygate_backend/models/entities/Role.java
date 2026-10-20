@@ -27,10 +27,10 @@ public class Role {
       this.name = name;
    }
 
-   public int getID(){
+   public int getId(){
       return this.id;
    }
-   public void setID(int id){
+   public void setId(int id){
       this.id = id;
    }
 
