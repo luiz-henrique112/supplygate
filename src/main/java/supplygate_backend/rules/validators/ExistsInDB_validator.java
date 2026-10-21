@@ -34,6 +34,10 @@ public class ExistsInDB_validator {
 	}
 
 	private static Optional<?> getObject(JoinPoint joinPoint, Object repo) throws NoSuchMethodException, IllegalAccessException, InvocationTargetException {
+		/**
+		 * Requer que o primeiro parâmetro do metodo anotado seja a própria
+		 * entidade (com getId() e getCompanyId() implementados), não IDs soltos.
+		 */
 		String method = "findByIdAndCompany_id";
 		Object[] args = joinPoint.getArgs();
 		Object newElement = args[0];

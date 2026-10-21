@@ -8,6 +8,7 @@ import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.repository.service.Role_repository;
 import supplygate_backend.repository.service.ServiceType_repository;
 import supplygate_backend.rules.annotations.ExistsInDB;
+import supplygate_backend.rules.exceptions.ElementNotFound;
 
 import java.util.HashMap;
 import java.util.List;
@@ -32,6 +33,13 @@ public class Role_service {
 		}
 
 		return response;
+	}
+
+	public Role getRole(HttpServletRequest request, int id){
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		return repo.findByIdAndCompany_id(id, company_id)
+				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
+
 	}
 
 	public Role createRole(Role newRole){

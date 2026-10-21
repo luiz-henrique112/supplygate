@@ -41,7 +41,7 @@ public class Role {
       this.company_id = company_id;
    }*/
 
-   public int get_erviceTypeID(){
+   public int get_serviceTypeID(){
       return this.serviceTypes;
    }
    public void set_serviceTypeID(int serviceType_id){

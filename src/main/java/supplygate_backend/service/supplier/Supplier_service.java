@@ -3,10 +3,12 @@ package supplygate_backend.service.supplier;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import jakarta.servlet.http.HttpServletRequest;
+import supplygate_backend.models.entities.Role;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.models.entities.Supplier;
 import supplygate_backend.repository.user.Supplier_repository;
 import supplygate_backend.rules.annotations.ExistsInDB;
+import supplygate_backend.rules.exceptions.ElementNotFound;
 
 import java.net.http.HttpRequest;
 import java.util.HashMap;
@@ -31,6 +33,13 @@ public class Supplier_service {
       }
 
       return response;
+
+   }
+
+   public Supplier getSupplier(HttpServletRequest request, int id){
+      int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+      return repo.findByIdAndCompany_id(id, company_id)
+              .orElseThrow(() -> new ElementNotFound("Supplier não encontrada"));
 
    }
 
