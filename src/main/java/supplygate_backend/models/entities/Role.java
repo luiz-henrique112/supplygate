@@ -21,10 +21,11 @@ public class Role {
    int serviceTypes;
    String name;
 
-   public Role(int id, int serviceTypes, String name){
+   public Role(int id, int serviceTypes, String name, Company company){
       this.id = id;
       this.serviceTypes = serviceTypes;
       this.name = name;
+      this.company = company;
    }
 
    public int getId(){
@@ -34,12 +35,12 @@ public class Role {
       this.id = id;
    }
 
-   /*public int get_companyID(){
-      return this.company_id;
+   public int getCompanyID(){
+      return this.company.getId();
    }
-   public void set_companyID(int company_id){
-      this.company_id = company_id;
-   }*/
+   public void setCompanyID(int company_id){
+      this.company.setId(company_id);
+   }
 
    public int get_serviceTypeID(){
       return this.serviceTypes;

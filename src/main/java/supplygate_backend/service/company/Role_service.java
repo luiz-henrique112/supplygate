@@ -23,9 +23,8 @@ public class Role_service {
 		this.repo = repo;
 	}
 
-	public Map<Integer, Role> getAll(HttpServletRequest request){
+	public Map<Integer, Role> getAll(int company_id){
 		Map<Integer, Role> response = new HashMap<>();
-		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		List<Role> roles = repo.findAllByCompany_id(company_id);
 
 		for(Role role : roles){
@@ -35,8 +34,7 @@ public class Role_service {
 		return response;
 	}
 
-	public Role getRole(HttpServletRequest request, int id){
-		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+	public Role getRole(int company_id, int id){
 		return repo.findByIdAndCompany_id(id, company_id)
 				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
 
@@ -57,6 +55,7 @@ public class Role_service {
 	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_id")
 	public void deleteRole(Role role){
 		int id = role.getId();
-		repo.deleteByIdCompany_id(id);
+		int company_id = role.getCompanyID();
+		repo.deleteByIdCompany_id(id, company_id);
 	}
 }
