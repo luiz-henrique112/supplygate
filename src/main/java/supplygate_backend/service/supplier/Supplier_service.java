@@ -57,7 +57,7 @@ public class Supplier_service {
    @Transactional
    @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_id")
    public void deleteSupplier(int id){
-      repo.deleteById(id);
+      repo.deleteByIdCompany_id(id);
    }
 
 }

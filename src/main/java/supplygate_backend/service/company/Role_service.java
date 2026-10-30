@@ -57,6 +57,6 @@ public class Role_service {
 	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_id")
 	public void deleteRole(Role role){
 		int id = role.getId();
-		repo.deleteById(id);
+		repo.deleteByIdCompany_id(id);
 	}
 }
