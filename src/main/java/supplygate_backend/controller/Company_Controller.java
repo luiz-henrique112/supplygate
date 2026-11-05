@@ -8,6 +8,7 @@ import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
 import supplygate_backend.models.entities.Company;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.security.JWT_security;
+import supplygate_backend.service.Converter;
 import supplygate_backend.service.company.Dashboard_service;
 import supplygate_backend.service.company.ServiceType_service;
 
@@ -113,22 +114,4 @@ public class Company_Controller {
 
 }
 
-class Converter{
-	public Converter(){
 
-	}
-
-	public static ServiceType toServiceType(ServiceTypeDTO dto, int company_id){
-		Company company =  new Company(company_id, null, null, null);
-		ServiceType convertedType = new ServiceType();
-
-		convertedType.setName(dto.getName());
-		convertedType.setDescription(dto.getDescription());
-		convertedType.setCompany(company);
-		convertedType.setId(dto.getId());
-
-		return convertedType;
-	}
-
-
-}

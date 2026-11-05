@@ -22,7 +22,7 @@ public class CompanyOPS_data_manipulation {
 
 					stmt.setString(1, company.get_name());
 					stmt.setString(2, company.get_email());
-					stmt.setString(3, company.get_password());
+					stmt.setString(3, company.getPassword());
 					ResultSet rs = stmt.executeQuery();
 
 					if (rs.next()) {
@@ -33,8 +33,8 @@ public class CompanyOPS_data_manipulation {
 
 						company_data.setId(id);
 						company_data.set_name(name);
-						company_data.set_email(email);
-						company_data.set_password(password);
+						company_data.setEmail(email);
+						company_data.setPassword(password);
 					} else {
 						throw new InvalidCredentials("Credentials not found, try again.");
 					}

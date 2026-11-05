@@ -1,17 +1,14 @@
 package supplygate_backend.security;
 
-import org.springframework.data.domain.Example;
 import org.springframework.stereotype.Service;
 import supplygate_backend.models.dto.Login_DTO;
 import supplygate_backend.models.entities.Company;
-import supplygate_backend.models.entities.Supplier;
 import supplygate_backend.repository.user.Company_repository;
 import supplygate_backend.repository.user_DB_manipulation.CompanyOPS_data_manipulation;
 /*import supplygate_backend.repository.user_DB_manipulation.Supplier_data_manipulation;*/
 import supplygate_backend.rules.exceptions.InvalidCredentials;
 
 import java.sql.SQLException;
-import java.util.List;
 import java.util.Map;
 
 @Service
@@ -74,10 +71,10 @@ public class AuthService {
 		String email = login.getEmail();
 		Company companyDB = company_rep.findByEmail(email).isPresent()? company_rep.findByEmail(email).get() : null;
 
-		if (companyDB != null && login.getPassword().equals(companyDB.get_password())){
+		if (companyDB != null && login.getPassword().equals(companyDB.getPassword())){
 			token = jwtService.generateToken_company(companyDB);
 			//!!!!!!!!!!!        ESCREVER NO OPERADOR TERNÁRIO QUE AO INVÉS DE NULO, LANÇAR LOGO A INVALIDCREDENTIALS
-			System.out.println(companyDB.get_password());
+			System.out.println(companyDB.getPassword());
 			System.out.println(login.getPassword());
 		} else {
 			throw new InvalidCredentials("Wrong email, password, or an unexpected error occurred");

@@ -31,7 +31,7 @@ public class Supplier_data_manipulation {
 				case "login" -> {
 					stmt.setString(1, supplier.get_name());
 					stmt.setString(2, supplier.get_email());
-					stmt.setString(3, supplier.get_password());
+					stmt.setString(3, supplier.getPassword());
 					ResultSet rs = stmt.executeQuery();
 
 					if(rs.next()){
@@ -46,8 +46,8 @@ public class Supplier_data_manipulation {
 						supplier_data.setCompany_id(company_id);
 						supplier_data.set_roleID(role_id);
 						supplier_data.set_name(name);
-						supplier_data.set_email(email);
-						supplier_data.set_password(password);
+						supplier_data.setEmail(email);
+						supplier_data.setPassword(password);
 					} else {
 						throw new InvalidCredentials("Credentials not found, try again.");
 					}

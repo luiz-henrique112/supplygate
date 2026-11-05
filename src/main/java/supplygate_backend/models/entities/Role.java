@@ -17,13 +17,12 @@ public class Role {
    private Set<Supplier> suppliers;
 
    @ManyToMany(mappedBy = "serviceType_roles")
-   private Set<Role> roles;
-   int serviceTypes;
+   private Set<ServiceType> types;
    String name;
 
-   public Role(int id, int serviceTypes, String name, Company company){
+   public Role(int id, Set<ServiceType> types, String name, Company company){
       this.id = id;
-      this.serviceTypes = serviceTypes;
+      this.types = types;
       this.name = name;
       this.company = company;
    }
@@ -38,15 +37,12 @@ public class Role {
    public int getCompanyID(){
       return this.company.getId();
    }
-   public void setCompanyID(int company_id){
+   public void setCompanyId(int company_id){
       this.company.setId(company_id);
    }
 
-   public int get_serviceTypeID(){
-      return this.serviceTypes;
-   }
-   public void set_serviceTypeID(int serviceType_id){
-      this.serviceTypes = serviceType_id;
+   public Set<ServiceType> get_serviceTypeID(){
+      return this.types;
    }
 
    public String getName(){

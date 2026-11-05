@@ -18,6 +18,4 @@ public class ServiceTypeDTO {
 	public int getId(){return this.id;}
 	public void setId(int newId){ this.id = newId;}
 
-	public int getCompany_id(){return id;}
-	public void setCompany_id(int newId){ this.id = newId;}
 }

@@ -20,10 +20,10 @@ public class JWT_security {
 	public String generateToken_company(Company company) {
 		return JWT.create()
 				.withSubject("company")
-				.withClaim("id", company.getID())
-				.withClaim("name", company.get_name())
-				.withClaim("email", company.get_email())
-				.withClaim("password", company.get_password())
+				.withClaim("id", company.getId())
+				.withClaim("name", company.getName())
+				.withClaim("email", company.getEmail())
+				.withClaim("password", company.getPassword())
 				.withIssuedAt(new Date())
 				.withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
 				.sign(algorithm);
@@ -34,10 +34,9 @@ public class JWT_security {
 				.withSubject("supplier")
 				.withClaim("id", supplier.getId())
 				.withClaim("company_id", supplier.getCompanyId())
-				.withClaim("role_id", supplier.get_roleID())
-				.withClaim("name", supplier.get_name())
-				.withClaim("email", supplier.get_email())
-				.withClaim("password", supplier.get_password())
+				.withClaim("name", supplier.getName())
+				.withClaim("email", supplier.getEmail())
+				.withClaim("password", supplier.getPassword())
 				.withIssuedAt(new Date())
 				.withExpiresAt(new Date(System.currentTimeMillis() + 1000 * 60 * 60))
 				.sign(algorithm);
