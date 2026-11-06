@@ -3,9 +3,11 @@ package supplygate_backend.service.company;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.*;
+import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.repository.service.ServiceType_repository;
 import supplygate_backend.rules.annotations.ExistsInDB;
+import supplygate_backend.service.Converter;
 
 import java.util.HashMap;
 import java.util.List;
@@ -18,28 +20,30 @@ public class ServiceType_service {
 		this.repo = repo;
 	}
 
-	public Map<Integer, ServiceType> getAll(HttpServletRequest request){
-		Map<Integer, ServiceType> response = new HashMap<>();
-		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+	public Map<Integer, ServiceTypeDTO> getAll(int company_id){
+		Map<Integer, ServiceTypeDTO> response = new HashMap<>();
 		List<ServiceType> types = repo.findAllByCompany_id(company_id);
 
 		for(ServiceType type : types){
-			response.put(type.getId(), type);
+			ServiceTypeDTO dto = Converter.toServiceTypeDTO(type);
+			response.put(dto.getId(), dto);
 		}
 
 		return response;
 	}
 
 	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_id")
-	public ServiceType updateServiceType(ServiceType updatedType){
+	public ServiceTypeDTO updateServiceType(ServiceType updatedType){
 		ServiceType serviceType = repo.save(updatedType);
-		return serviceType;
+		ServiceTypeDTO dto = Converter.toServiceTypeDTO(serviceType);
+		return dto;
 	}
 	//!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 	// VERIFICAR POSSIBILIDADE DE
-	public ServiceType createServiceType(ServiceType newType){
+	public ServiceTypeDTO createServiceType(ServiceType newType){
 		ServiceType serviceType = repo.save(newType);
-		return serviceType;
+		ServiceTypeDTO dto = Converter.toServiceTypeDTO(serviceType);
+		return dto;
 	}
 
 	@Transactional

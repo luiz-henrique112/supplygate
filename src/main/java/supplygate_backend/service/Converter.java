@@ -25,13 +25,21 @@ public class Converter {
 		return convertedType;
 	}
 
+	public static ServiceTypeDTO toServiceTypeDTO(ServiceType type){
+		ServiceTypeDTO dto = new ServiceTypeDTO();
+
+		dto.setId(type.getId());
+		dto.setName(type.getName());
+		dto.setDescription(type.getDescription());
+		return dto;
+	}
+
 	public static RoleDTO toRoleDTO(Role role){
 		RoleDTO dto = new RoleDTO();
 
 		dto.setId(role.getId());
 		dto.setName(role.getName());
 		dto.setServiceTypes(role.getServiceTypes());
-
 		return dto;
 	}
 
@@ -41,7 +49,6 @@ public class Converter {
 		dto.setId(supp.getId());
 		dto.setName(supp.getName());
 		dto.setRoles(supp.getRoles());
-
 		return dto;
 	}
 }
