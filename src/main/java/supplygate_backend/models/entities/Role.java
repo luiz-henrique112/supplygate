@@ -51,6 +51,9 @@ public class Role {
    public void setName(String name){
       this.name = name;
    }
+
+   public Set<ServiceType> getServiceTypes() { return types; }
+   public void setServiceTypes(Set<ServiceType> serviceTypes) { this.types = serviceTypes; }
 }
 
 

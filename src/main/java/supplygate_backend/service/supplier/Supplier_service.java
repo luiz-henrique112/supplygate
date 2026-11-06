@@ -3,12 +3,14 @@ package supplygate_backend.service.supplier;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import jakarta.servlet.http.HttpServletRequest;
+import supplygate_backend.models.dto.supplier_dto.SupplierDTO;
 import supplygate_backend.models.entities.Role;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.models.entities.Supplier;
 import supplygate_backend.repository.user.Supplier_repository;
 import supplygate_backend.rules.annotations.ExistsInDB;
 import supplygate_backend.rules.exceptions.ElementNotFound;
+import supplygate_backend.service.Converter;
 
 import java.net.http.HttpRequest;
 import java.util.HashMap;
@@ -23,35 +25,35 @@ public class Supplier_service {
       this.repo = repo;
    }
 
-   public Map<Integer, Supplier> getAll(HttpServletRequest request) {
-      Map<Integer, Supplier> response = new HashMap<>();
-      int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+   public Map<Integer, SupplierDTO> getAll(int company_id) {
+      Map<Integer, SupplierDTO> response = new HashMap<>();
       List<Supplier> supps = repo.findAllByCompany_id(company_id);
 
       for(Supplier sup : supps){
-         response.put(sup.getId(), sup);
+         SupplierDTO dto = Converter.toSupplierDTO(sup);
+         response.put(dto.getId(), dto);
       }
-
       return response;
-
    }
 
-   public Supplier getSupplier(HttpServletRequest request, int id){
-      int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
-      return repo.findByIdAndCompany_id(id, company_id)
+   public SupplierDTO getSupplier(int company_id, int id){
+      Supplier supp = repo.findByIdAndCompany_id(id, company_id)
               .orElseThrow(() -> new ElementNotFound("Supplier não encontrada"));
-
+      SupplierDTO dto = Converter.toSupplierDTO(supp);
+      return dto;
    }
 
-   public Supplier createSupplier(Supplier newSupp){
+   public SupplierDTO createSupplier(Supplier newSupp){
       Supplier createdSupp = repo.save(newSupp);
-      return createdSupp;
+      SupplierDTO dto = Converter.toSupplierDTO(createdSupp);
+      return dto;
    }
 
    @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_id")
-   public Supplier updateSupplier(Supplier updatedSupp){
+   public SupplierDTO updateSupplier(Supplier updatedSupp){
       Supplier newSupp = repo.save(updatedSupp);
-      return newSupp;
+      SupplierDTO dto = Converter.toSupplierDTO(newSupp);
+      return dto;
    }
 
    @Transactional

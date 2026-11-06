@@ -77,4 +77,9 @@ public class Supplier {
    public void setPassword(String password){
       this.password = password;
    }
+
+   public Set<Role> getRoles(){return this.roles;}
+   public void setRoles(Set<Role> roles){
+      this.roles = roles;
+   }
 }

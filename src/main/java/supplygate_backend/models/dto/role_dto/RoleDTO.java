@@ -15,8 +15,8 @@ public class RoleDTO {
 	public String getName() { return name; }
 	public void setName(String name) { this.name = name; }
 
-	public int getServiceTypeId() { return serviceTypeId; }
-	public void setServiceTypeId(int serviceTypeId) { this.serviceTypeId = serviceTypeId; }
+	public Set<ServiceType> getServiceTypes() { return types; }
+	public void setServiceTypes(Set<ServiceType> serviceTypes) { this.types = serviceTypes; }
 
 	public int getId(){return this.id;}
 	public void setId(int newId){ this.id = newId;}

@@ -1,8 +1,12 @@
 package supplygate_backend.service;
 
+import supplygate_backend.models.dto.role_dto.RoleDTO;
 import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
+import supplygate_backend.models.dto.supplier_dto.SupplierDTO;
 import supplygate_backend.models.entities.Company;
+import supplygate_backend.models.entities.Role;
 import supplygate_backend.models.entities.ServiceType;
+import supplygate_backend.models.entities.Supplier;
 
 public class Converter {
 	public Converter(){
@@ -21,5 +25,23 @@ public class Converter {
 		return convertedType;
 	}
 
+	public static RoleDTO toRoleDTO(Role role){
+		RoleDTO dto = new RoleDTO();
 
+		dto.setId(role.getId());
+		dto.setName(role.getName());
+		dto.setServiceTypes(role.getServiceTypes());
+
+		return dto;
+	}
+
+	public static SupplierDTO toSupplierDTO(Supplier supp){
+		SupplierDTO dto = new SupplierDTO();
+
+		dto.setId(supp.getId());
+		dto.setName(supp.getName());
+		dto.setRoles(supp.getRoles());
+
+		return dto;
+	}
 }
