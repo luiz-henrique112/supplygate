@@ -4,12 +4,15 @@ import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import supplygate_backend.models.dto.role_dto.RoleDTO;
 import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
 import supplygate_backend.models.entities.Company;
+import supplygate_backend.models.entities.Role;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.security.JWT_security;
 import supplygate_backend.service.Converter;
 import supplygate_backend.service.company.Dashboard_service;
+import supplygate_backend.service.company.Role_service;
 import supplygate_backend.service.company.ServiceType_service;
 
 
@@ -20,9 +23,12 @@ import java.sql.SQLException;
 public class Company_Controller {
 	JWT_security jwtService = new JWT_security();
 	private final ServiceType_service serviceType_S;
+	private final Role_service role_S;
 
-	public Company_Controller(ServiceType_service serviceType_S){
+	public Company_Controller(ServiceType_service serviceType_S, Role_service roleS) {
+
 		this.serviceType_S = serviceType_S;
+		this.role_S = roleS;
 	}
 
 	@GetMapping("/dashboard")
@@ -43,15 +49,49 @@ public class Company_Controller {
 		return null;
 	}
 
-	@PostMapping("/roles")
-	public ResponseEntity<?> roles() throws SQLException {
-		return null;
+	@PostMapping("/roles/get-roles")
+	public ResponseEntity<?> getRoles(HttpServletRequest request) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		return ResponseEntity.ok(role_S.getAll(company_id));
+	}
+
+	@PostMapping("/roles/create-role")
+	public ResponseEntity<?> createRole(@RequestBody RoleDTO dto, HttpServletRequest request) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		dto.setId(0);
+		Role newRole = Converter.toRole(dto, company_id);
+		return ResponseEntity.ok(role_S.createRole(newRole, company_id));
+	}
+
+	@PutMapping("/roles/update-role/{id}")
+	public ResponseEntity<?> updateRole(@RequestBody RoleDTO dto, @PathVariable(name="id") int id, HttpServletRequest request) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		dto.setId(id);
+		Role updatedRole = Converter.toRole(dto, company_id);
+		return ResponseEntity.ok(role_S.updateRole(updatedRole, company_id));
+	}
+
+	@GetMapping("/roles/get-role/{id}")
+	public ResponseEntity<?> getRole(@PathVariable(name="id") int id, HttpServletRequest request) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		return ResponseEntity.ok(role_S.getRole(id, company_id));
+	}
+
+	@DeleteMapping("/roles/delete-role/{id}")
+	public ResponseEntity<?> deleteRole(@PathVariable(name="id") int id, HttpServletRequest request) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		RoleDTO dto = new RoleDTO();
+		dto.setId(id);
+		dto.setName("");
+		Role role = Converter.toRole(dto, company_id);
+		role_S.deleteRole(role);
+		return ResponseEntity.noContent().build();
 	}
 
 	@GetMapping("/service-types/get-service-types")
 	public ResponseEntity<?> serviceTypes_G(HttpServletRequest request) throws SQLException {
-
-		return ResponseEntity.ok(serviceType_S.getAll(request));
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		return ResponseEntity.ok(serviceType_S.getAll(company_id));
 	}
 
 	@PostMapping("/service-types/create-service-type")

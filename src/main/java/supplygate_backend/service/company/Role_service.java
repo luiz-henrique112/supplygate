@@ -1,13 +1,11 @@
 package supplygate_backend.service.company;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import supplygate_backend.models.dto.role_dto.RoleDTO;
 import supplygate_backend.models.entities.Role;
 import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.repository.service.Role_repository;
-import supplygate_backend.repository.service.ServiceType_repository;
 import supplygate_backend.rules.annotations.ExistsInDB;
 import supplygate_backend.rules.exceptions.ElementNotFound;
 import supplygate_backend.service.Converter;
@@ -15,6 +13,7 @@ import supplygate_backend.service.Converter;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 public class Role_service {
@@ -43,17 +42,19 @@ public class Role_service {
 		return dto;
 	}
 
-	public RoleDTO createRole(Role newRole){
+	public RoleDTO createRole(Role newRole, int company_id){
+		// newRole = getRoleData(dto, company_id);
 		Role createdRole = repo.save(newRole);
-		RoleDTO dto = Converter.toRoleDTO(createdRole);
-		return dto;
+		RoleDTO newdto = Converter.toRoleDTO(createdRole);
+		return newdto;
 	}
 
 	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_id")
-	public RoleDTO updateRole(Role newRole){
+	public RoleDTO updateRole(Role role, int company_id){
+		Role newRole = getRoleData(role, company_id);
 		Role updatedRole = repo.save(newRole);
-		RoleDTO dto = Converter.toRoleDTO(updatedRole);
-		return dto;
+		RoleDTO newdto = Converter.toRoleDTO(updatedRole);
+		return newdto;
 	}
 
 	@Transactional
@@ -63,4 +64,21 @@ public class Role_service {
 		int company_id = role.getCompanyID();
 		repo.deleteByIdCompany_id(id, company_id);
 	}
+
+	public Role getRoleData(Role role, int company_id){
+		Role DBrole = repo.findByIdAndCompany_id(role.getId(), company_id)
+				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
+
+		String name = DBrole.getName();
+		int id = DBrole.getId();
+		Set<ServiceType> types = DBrole.getServiceTypes();
+
+		role.setName(name);
+		role.setId(id);
+		role.setServiceTypes(types);
+
+		return role;
+	}
+
+	// DEPOIS AJUSTAR CONVERTER E RECEBIMENTOS DE COMPANY_ID PELA COMPANY DA ENTIDADE, E NÃO PELO METODO DIRETO
 }

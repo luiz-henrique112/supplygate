@@ -35,6 +35,9 @@ public class Supplier {
       this.password = password;
    }
 
+   public Supplier (){
+   }
+
    public int getId(){
       return this.id;
    }
@@ -60,7 +63,7 @@ public class Supplier {
    public String getName(){
       return this.name;
    }
-   public void set_name(String name){
+   public void setName(String name){
       this.name = name;
    }
    

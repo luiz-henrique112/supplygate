@@ -13,6 +13,8 @@ public class Converter {
 
 	}
 
+	//LER COMENTÁRIO NO FINAL DO ARQUIVO
+
 	public static ServiceType toServiceType(ServiceTypeDTO dto, int company_id){
 		Company company =  new Company(company_id, null, null, null);
 		ServiceType convertedType = new ServiceType();
@@ -34,6 +36,18 @@ public class Converter {
 		return dto;
 	}
 
+	public static Role toRole(RoleDTO dto, int company_id){
+		Role role = new Role();
+
+		Company roleComp = new Company();
+		roleComp.setId(company_id);
+
+		role.setId(dto.getId());
+		role.setCompany(roleComp);
+		role.setName(dto.getName());
+		return role;
+	}
+
 	public static RoleDTO toRoleDTO(Role role){
 		RoleDTO dto = new RoleDTO();
 
@@ -41,6 +55,18 @@ public class Converter {
 		dto.setName(role.getName());
 		dto.setServiceTypes(role.getServiceTypes());
 		return dto;
+	}
+
+	public static Supplier toSupplier(SupplierDTO dto, int company_id){
+		Supplier supp = new Supplier();
+
+		Company suppComp = new Company();
+		suppComp.setId(company_id);
+
+		supp.setCompany(suppComp);
+		supp.setId(dto.getId());
+		supp.setName(dto.getName());
+		return supp;
 	}
 
 	public static SupplierDTO toSupplierDTO(Supplier supp){
@@ -51,4 +77,12 @@ public class Converter {
 		dto.setRoles(supp.getRoles());
 		return dto;
 	}
+
+	// ⚠️ ATENÇÃO (ler antes de mexer neste metodo):
+	// A entidade que chega aqui vem do converter e é PARCIAL: só tem o que o DTO trouxe.
+	// Dar save(updated) direto SOBRESCREVE com null/0 tudo que o DTO não carrega
+	// (roles, senha, company...) e pode apagar os vínculos em supplier_roles sem dar erro.
+	// Por isso: carregar a entidade existente (findByIdAndCompanyId) e copiar SÓ os campos
+	// do DTO nela. Os roles ficam intocados e são mexidos apenas por atribuirRole/removerRole.
+	// Precisa de @Transactional (o Set<Role> é lazy).
 }

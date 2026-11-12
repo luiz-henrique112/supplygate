@@ -51,3 +51,35 @@ No Spring Boot 3.x (seu caso: 3.2.5), o pacote correto é `jakarta.persistence.*
 `getName()`, nunca `get_name()`. Isso não é estilo — Jackson (serialização JSON), Lombok, Hibernate (quando acessa via getter/setter) e Spring Data JPA dependem dessa convenção via reflection pra funcionar. CamelCase, prefixo `get`/`is`/`set` + nome do campo com primeira letra maiúscula.
 
 Nomes de coluna no banco podem ser snake_case (`company_id` via `@Column(name = "company_id")`), mas o campo Java e os getters/setters seguem camelCase sempre (`companyId` / `getCompanyId()`).
+
+## Update com entidade parcial do converter: nunca dar `save(updated)` direto
+
+A entidade que sai do converter (DTO → entidade) é **parcial**: só tem os campos que o DTO carrega. Chamar `save(updated)` direto faz o `merge` sobrescrever com `null`/`0` tudo que o DTO não traz (senha, `company`, `role_id`, etc.). Nas entidades donas de relação (`Supplier` e `ServiceType`), isso também **apaga os vínculos** em `supplier_roles` / tabela equivalente, sem lançar erro, porque pro Hibernate "o dono agora tem zero roles".
+
+### Padrão a seguir no `update`
+Carregar a entidade existente e copiar **só** os campos que o DTO traz. Roles e demais campos ficam intocados, porque nunca saem da entidade gerenciada.
+
+```java
+@Transactional
+@ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_id")
+public Supplier updateSupplier(Supplier updated) {
+    Supplier existing = repo.findByIdAndCompanyId(updated.getId(), updated.getCompanyId())
+        .orElseThrow(() -> new ElementNotFound("Element not found"));
+
+    existing.setName(updated.getName());
+    existing.setEmail(updated.getEmail());
+    // roles, senha, company: intocados
+
+    return repo.save(existing);
+}
+```
+
+### Pontos importantes
+- **Create** não precisa buscar nada: o supplier nunca nasce com roles (são atribuídos depois). Basta o `Set` vir inicializado (`new HashSet<>()`) pra não ser `null`.
+- **Vínculos** (roles) só são alterados por operações próprias (`atribuirRole` / `removerRole`), nunca pelo `update`.
+- **`@Transactional`** é necessário: o `Set<Role>` do `@ManyToMany` é lazy, e acessá-lo fora de transação pode dar `LazyInitializationException`.
+- A busca dentro do `update` é uma segunda query, mas com outro propósito: obter o objeto gerenciado pra alterar. Não é a mesma validação do `@ExistsInDB` repetida.
+- Completar a entidade recebida (`updated.setRoles(existing.getRoles())`) funciona, mas obriga a remendar cada campo que o DTO não cobre. Copiar os campos do DTO pra entidade existente escala melhor.
+
+### Teste a escrever
+Criar um supplier com roles, atualizar só o nome e conferir que os roles continuam vinculados.

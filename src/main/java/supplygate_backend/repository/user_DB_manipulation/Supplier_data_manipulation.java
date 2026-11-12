@@ -45,7 +45,7 @@ public class Supplier_data_manipulation {
 						supplier_data.setId(id);
 						supplier_data.setCompany_id(company_id);
 						supplier_data.set_roleID(role_id);
-						supplier_data.set_name(name);
+						supplier_data.setName(name);
 						supplier_data.setEmail(email);
 						supplier_data.setPassword(password);
 					} else {

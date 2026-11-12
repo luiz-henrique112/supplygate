@@ -27,6 +27,9 @@ public class Role {
       this.company = company;
    }
 
+   public Role(){
+   }
+
    public int getId(){
       return this.id;
    }
@@ -41,10 +44,6 @@ public class Role {
       this.company.setId(company_id);
    }
 
-   public Set<ServiceType> get_serviceTypeID(){
-      return this.types;
-   }
-
    public String getName(){
       return this.name;
    }
@@ -52,8 +51,15 @@ public class Role {
       this.name = name;
    }
 
-   public Set<ServiceType> getServiceTypes() { return types; }
+   public Set<ServiceType> getServiceTypes() { return types;}
    public void setServiceTypes(Set<ServiceType> serviceTypes) { this.types = serviceTypes; }
+
+   public Company getCompany(){
+      return this.company;
+   }
+   public void setCompany(Company company) {
+      this.company = company;
+   }
 }
 
 

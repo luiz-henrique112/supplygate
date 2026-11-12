@@ -62,4 +62,13 @@ public class Supplier_service {
       repo.deleteByIdCompany_id(id);
    }
 
+   private Supplier getSupplierData(SupplierDTO dto, int company_id){
+      int id = dto.getId();
+      Supplier supp = repo.findByIdAndCompany_id(id, company_id)
+              .orElseThrow(() -> new ElementNotFound("Supplier não encontrada"));
+
+      return supp;
+
+   }
+
 }
