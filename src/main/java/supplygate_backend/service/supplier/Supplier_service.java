@@ -16,6 +16,7 @@ import java.net.http.HttpRequest;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 @Service
 public class Supplier_service {
@@ -58,17 +59,24 @@ public class Supplier_service {
 
    @Transactional
    @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_id")
-   public void deleteSupplier(int id){
-      repo.deleteByIdCompany_id(id);
+   public void deleteSupplier(Supplier supp){
+      int id = supp.getId();
+      int company_id = supp.getCompanyId();
+      repo.deleteByIdCompany_id(id, company_id);
    }
 
-   private Supplier getSupplierData(SupplierDTO dto, int company_id){
-      int id = dto.getId();
-      Supplier supp = repo.findByIdAndCompany_id(id, company_id)
+   private Supplier getSupplierData(Supplier supp, int company_id){
+      Supplier DBSupp = repo.findByIdAndCompany_id(supp.getId(), company_id)
               .orElseThrow(() -> new ElementNotFound("Supplier não encontrada"));
 
-      return supp;
+      String name = DBSupp.getName();
+      int id = DBSupp.getId();
+      Set<Role> roles = DBSupp.getRoles();
 
+      supp.setId(id);
+      supp.setName(name);
+      supp.setRoles(roles);
+      return supp;
    }
 
 }

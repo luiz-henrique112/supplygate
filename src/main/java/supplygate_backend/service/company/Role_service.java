@@ -76,7 +76,6 @@ public class Role_service {
 		role.setName(name);
 		role.setId(id);
 		role.setServiceTypes(types);
-
 		return role;
 	}
 

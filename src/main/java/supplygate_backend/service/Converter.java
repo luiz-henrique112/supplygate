@@ -13,8 +13,6 @@ public class Converter {
 
 	}
 
-	//LER COMENTÁRIO NO FINAL DO ARQUIVO
-
 	public static ServiceType toServiceType(ServiceTypeDTO dto, int company_id){
 		Company company =  new Company(company_id, null, null, null);
 		ServiceType convertedType = new ServiceType();

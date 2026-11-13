@@ -56,7 +56,7 @@ public class Supplier {
    public int getCompanyId(){
       return this.company.getId();
    }
-   public void setCompany_id(int company_id){
+   public void setCompanyDd(int company_id){
       this.company.setId(company_id);
    }
 
