@@ -69,14 +69,17 @@ public class Role_service {
 		Role DBrole = repo.findByIdAndCompany_id(role.getId(), company_id)
 				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
 
-		String name = DBrole.getName();
-		int id = DBrole.getId();
-		Set<ServiceType> types = DBrole.getServiceTypes();
+		String name = role.getName();
+		int id = role.getId();
+		Set<ServiceType> types = role.getServiceTypes();
 
-		role.setName(name);
-		role.setId(id);
-		role.setServiceTypes(types);
-		return role;
+		DBrole.setName(name);
+		DBrole.setId(id);
+		if(types != null){
+			DBrole.setServiceTypes(types);
+		}
+
+		return DBrole;
 	}
 
 	// DEPOIS AJUSTAR CONVERTER E RECEBIMENTOS DE COMPANY_ID PELA COMPANY DA ENTIDADE, E NÃO PELO METODO DIRETO

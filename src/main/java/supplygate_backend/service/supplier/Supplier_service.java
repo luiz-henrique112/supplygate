@@ -51,7 +51,8 @@ public class Supplier_service {
    }
 
    @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_id")
-   public SupplierDTO updateSupplier(Supplier updatedSupp){
+   public SupplierDTO updateSupplier(Supplier updatedSupplier, int company_id){
+      Supplier updatedSupp = getSupplierData(updatedSupplier, company_id);
       Supplier newSupp = repo.save(updatedSupp);
       SupplierDTO dto = Converter.toSupplierDTO(newSupp);
       return dto;
@@ -69,14 +70,17 @@ public class Supplier_service {
       Supplier DBSupp = repo.findByIdAndCompany_id(supp.getId(), company_id)
               .orElseThrow(() -> new ElementNotFound("Supplier não encontrada"));
 
-      String name = DBSupp.getName();
-      int id = DBSupp.getId();
-      Set<Role> roles = DBSupp.getRoles();
+      String name = supp.getName();
+      int id = supp.getId();
+      Set<Role> roles = supp.getRoles();
 
-      supp.setId(id);
-      supp.setName(name);
-      supp.setRoles(roles);
-      return supp;
+      DBSupp.setId(id);
+      DBSupp.setName(name);
+      if(roles != null){
+         DBSupp.setRoles(roles);
+      }
+
+      return DBSupp;
    }
 
 }

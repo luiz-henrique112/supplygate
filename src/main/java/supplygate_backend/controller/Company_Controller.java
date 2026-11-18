@@ -64,6 +64,31 @@ public class Company_Controller {
 		return ResponseEntity.ok(supplier_S.getSupplier(id, company_id));
 	}
 
+	@PostMapping("/suppliers/get-suppliers/")
+	public ResponseEntity<?> getSuppliers(HttpServletRequest request) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		return ResponseEntity.ok(supplier_S.getAll(company_id));
+	}
+
+	@PostMapping("/suppliers/update-supplier/")
+	public ResponseEntity<?> updateSupplier(@RequestBody SupplierDTO dto, @PathVariable(name="id") int id, HttpServletRequest request) throws SQLException{
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		dto.setId(id);
+		Supplier updatedSupp = Converter.toSupplier(dto, company_id);
+		return ResponseEntity.ok(supplier_S.updateSupplier(updatedSupp, company_id));
+	}
+
+	@PostMapping("/suppliers/delete-supplier/")
+	public ResponseEntity<?> deleteSupplier(@PathVariable(name="id") int id, HttpServletRequest request) throws SQLException{
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		SupplierDTO dto = new SupplierDTO();
+		dto.setId(id);
+		dto.setName("");
+		Supplier supp = Converter.toSupplier(dto, company_id);
+		supplier_S.deleteSupplier(supp);
+		return ResponseEntity.noContent().build();
+	}
+
 	@PostMapping("/roles/create-role")
 	public ResponseEntity<?> createRole(@RequestBody RoleDTO dto, HttpServletRequest request) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
@@ -79,7 +104,7 @@ public class Company_Controller {
 	}
 
 	@GetMapping("/roles/get-roles")
-	public ResponseEntity<?> getRoles(HttpServletRequest request) throws SQLException {
+	public ResponseEntity<?> getRoles(HttpServletRequest request) throws SQLException{
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		return ResponseEntity.ok(role_S.getAll(company_id));
 	}
