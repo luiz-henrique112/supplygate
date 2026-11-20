@@ -26,7 +26,7 @@ public class Role_service {
 
 	public Map<Integer, RoleDTO> getAll(int company_id){
 		Map<Integer, RoleDTO> response = new HashMap<>();
-		List<Role> roles = repo.findAllByCompany_id(company_id);
+		List<Role> roles = repo.findAllByCompany_Id(company_id);
 
 		for(Role role : roles){
 			RoleDTO dto = Converter.toRoleDTO(role);
@@ -36,7 +36,7 @@ public class Role_service {
 	}
 
 	public RoleDTO getRole(int company_id, int id){
-		Role role = repo.findByIdAndCompany_id(id, company_id)
+		Role role = repo.findByIdAndCompany_Id(id, company_id)
 				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
 		RoleDTO dto = Converter.toRoleDTO(role);
 		return dto;
@@ -49,7 +49,7 @@ public class Role_service {
 		return newdto;
 	}
 
-	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_id")
+	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_Id")
 	public RoleDTO updateRole(Role role, int company_id){
 		Role newRole = getRoleData(role, company_id);
 		Role updatedRole = repo.save(newRole);
@@ -58,15 +58,15 @@ public class Role_service {
 	}
 
 	@Transactional
-	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_id")
+	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_Id")
 	public void deleteRole(Role role){
 		int id = role.getId();
 		int company_id = role.getCompanyID();
-		repo.deleteByIdCompany_id(id, company_id);
+		repo.deleteByIdCompany_Id(id, company_id);
 	}
 
 	public Role getRoleData(Role role, int company_id){
-		Role DBrole = repo.findByIdAndCompany_id(role.getId(), company_id)
+		Role DBrole = repo.findByIdAndCompany_Id(role.getId(), company_id)
 				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
 
 		String name = role.getName();

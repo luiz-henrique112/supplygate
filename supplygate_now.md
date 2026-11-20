@@ -548,7 +548,7 @@ Controller
 Uso atual:
 
 ```java
-@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_id")
+@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_Id")
 public ServiceType updateServiceType(ServiceType updatedType) {
     return repo.save(updatedType);
 }

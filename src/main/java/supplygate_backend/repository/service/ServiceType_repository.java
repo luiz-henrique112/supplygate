@@ -11,13 +11,13 @@ import java.util.Optional;
 public interface ServiceType_repository extends JpaRepository<ServiceType, Long> {
 
 
-		List<ServiceType> findAllByCompany_id(int company_id);
+		List<ServiceType> findAllByCompany_Id(int company_id);
 
 		Optional<ServiceType> findById(int id);
 
-		Optional<ServiceType> findByIdAndCompany_id(int id, int company_id);
+		Optional<ServiceType> findByIdAndCompany_Id(int id, int company_id);
 
-		void deleteById(int id);
+		void deleteByIdAndCompany_Id(int id, int company_id);
 
 		boolean existsByIdAndCompany_id(int id, int company_id);
 

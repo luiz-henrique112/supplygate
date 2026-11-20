@@ -2,17 +2,14 @@ package supplygate_backend.service.supplier;
 
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
-import jakarta.servlet.http.HttpServletRequest;
 import supplygate_backend.models.dto.supplier_dto.SupplierDTO;
 import supplygate_backend.models.entities.Role;
-import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.models.entities.Supplier;
 import supplygate_backend.repository.user.Supplier_repository;
 import supplygate_backend.rules.annotations.ExistsInDB;
 import supplygate_backend.rules.exceptions.ElementNotFound;
 import supplygate_backend.service.Converter;
 
-import java.net.http.HttpRequest;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -28,7 +25,7 @@ public class Supplier_service {
 
    public Map<Integer, SupplierDTO> getAll(int company_id) {
       Map<Integer, SupplierDTO> response = new HashMap<>();
-      List<Supplier> supps = repo.findAllByCompany_id(company_id);
+      List<Supplier> supps = repo.findAllByCompany_Id(company_id);
 
       for(Supplier sup : supps){
          SupplierDTO dto = Converter.toSupplierDTO(sup);
@@ -38,7 +35,7 @@ public class Supplier_service {
    }
 
    public SupplierDTO getSupplier(int company_id, int id){
-      Supplier supp = repo.findByIdAndCompany_id(id, company_id)
+      Supplier supp = repo.findByIdAndCompany_Id(id, company_id)
               .orElseThrow(() -> new ElementNotFound("Supplier não encontrada"));
       SupplierDTO dto = Converter.toSupplierDTO(supp);
       return dto;
@@ -50,7 +47,7 @@ public class Supplier_service {
       return dto;
    }
 
-   @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_id")
+   @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_Id")
    public SupplierDTO updateSupplier(Supplier updatedSupplier, int company_id){
       Supplier updatedSupp = getSupplierData(updatedSupplier, company_id);
       Supplier newSupp = repo.save(updatedSupp);
@@ -59,15 +56,15 @@ public class Supplier_service {
    }
 
    @Transactional
-   @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_id")
+   @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_Id")
    public void deleteSupplier(Supplier supp){
       int id = supp.getId();
       int company_id = supp.getCompanyId();
-      repo.deleteByIdCompany_id(id, company_id);
+      repo.deleteByIdCompany_Id(id, company_id);
    }
 
    private Supplier getSupplierData(Supplier supp, int company_id){
-      Supplier DBSupp = repo.findByIdAndCompany_id(supp.getId(), company_id)
+      Supplier DBSupp = repo.findByIdAndCompany_Id(supp.getId(), company_id)
               .orElseThrow(() -> new ElementNotFound("Supplier não encontrada"));
 
       String name = supp.getName();

@@ -38,7 +38,7 @@ public class ExistsInDB_validator {
 		 * Requer que o primeiro parâmetro do metodo anotado seja a própria
 		 * entidade (com getId() e getCompanyId() implementados), não IDs soltos.
 		 */
-		String method = "findByIdAndCompany_id";
+		String method = "findByIdAndCompany_Id";
 		Object[] args = joinPoint.getArgs();
 		Object newElement = args[0];
 		Class<?> newElementClass = args[0].getClass();

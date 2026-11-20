@@ -61,7 +61,7 @@ Carregar a entidade existente e copiar **só** os campos que o DTO traz. Roles e
 
 ```java
 @Transactional
-@ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_id")
+@ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_Id")
 public Supplier updateSupplier(Supplier updated) {
     Supplier existing = repo.findByIdAndCompanyId(updated.getId(), updated.getCompanyId())
         .orElseThrow(() -> new ElementNotFound("Element not found"));

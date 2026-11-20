@@ -1,6 +1,5 @@
 package supplygate_backend.service.company;
 
-import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.*;
 import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
@@ -22,7 +21,7 @@ public class ServiceType_service {
 
 	public Map<Integer, ServiceTypeDTO> getAll(int company_id){
 		Map<Integer, ServiceTypeDTO> response = new HashMap<>();
-		List<ServiceType> types = repo.findAllByCompany_id(company_id);
+		List<ServiceType> types = repo.findAllByCompany_Id(company_id);
 
 		for(ServiceType type : types){
 			ServiceTypeDTO dto = Converter.toServiceTypeDTO(type);
@@ -32,7 +31,7 @@ public class ServiceType_service {
 		return response;
 	}
 
-	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_id")
+	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_Id")
 	public ServiceTypeDTO updateServiceType(ServiceType updatedType){
 		ServiceType serviceType = repo.save(updatedType);
 		ServiceTypeDTO dto = Converter.toServiceTypeDTO(serviceType);
@@ -47,11 +46,14 @@ public class ServiceType_service {
 	}
 
 	@Transactional
-	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_id")
+	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_Id")
 	public void deleteServiceType(ServiceType serviceType){
 		int id = serviceType.getId();
-		repo.deleteById(id);
+		int company_id = serviceType.getCompanyId();
+		repo.deleteByIdAndCompany_Id(id, company_id);
 	}
+
+	// CRIAR METODO getTypeData PARA SUPRIR O QUE O DTO NAO ALCANÇA DE DADOS, ASSIM COMO EM SUPPLIER E ROLE
 
 //	public Map<String, Map<Integer, ServiceType>> getServiceTypes(int company_id) throws SQLException {
 //		ServiceType_data_manipulation company_data_manipulation = new ServiceType_data_manipulation();

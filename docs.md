@@ -360,7 +360,7 @@ O projeto iniciou uma estrutura de validação automática usando:
 Exemplo de uso atual:
 
 ```java
-@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_id")
+@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_Id")
 public ServiceType updateServiceType(ServiceType newType) {
     return repo.save(newType);
 }
