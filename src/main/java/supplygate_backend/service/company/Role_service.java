@@ -49,7 +49,8 @@ public class Role_service {
 		return newdto;
 	}
 
-	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_Id")
+	@ExistsInDB(repository = Role_repository.class,
+				method = "findByIdAndCompany_Id")
 	public RoleDTO updateRole(Role role, int company_id){
 		Role newRole = getRoleData(role, company_id);
 		Role updatedRole = repo.save(newRole);
@@ -58,7 +59,8 @@ public class Role_service {
 	}
 
 	@Transactional
-	@ExistsInDB(repository = Role_repository.class, method = "findByIdAndCompany_Id")
+	@ExistsInDB(repository = Role_repository.class,
+				method = "findByIdAndCompany_Id")
 	public void deleteRole(Role role){
 		int id = role.getId();
 		int company_id = role.getCompanyID();

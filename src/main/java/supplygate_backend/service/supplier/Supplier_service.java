@@ -47,7 +47,8 @@ public class Supplier_service {
       return dto;
    }
 
-   @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_Id")
+   @ExistsInDB(repository = Supplier_repository.class,
+               method = "findByIdAndCompany_Id")
    public SupplierDTO updateSupplier(Supplier updatedSupplier, int company_id){
       Supplier updatedSupp = getSupplierData(updatedSupplier, company_id);
       Supplier newSupp = repo.save(updatedSupp);
@@ -56,7 +57,8 @@ public class Supplier_service {
    }
 
    @Transactional
-   @ExistsInDB(repository = Supplier_repository.class, method = "findByIdAndCompany_Id")
+   @ExistsInDB(repository = Supplier_repository.class,
+               method = "findByIdAndCompany_Id")
    public void deleteSupplier(Supplier supp){
       int id = supp.getId();
       int company_id = supp.getCompanyId();

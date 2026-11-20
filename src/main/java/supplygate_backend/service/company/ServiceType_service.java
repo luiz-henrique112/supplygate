@@ -31,7 +31,8 @@ public class ServiceType_service {
 		return response;
 	}
 
-	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_Id")
+	@ExistsInDB(repository = ServiceType_repository.class,
+				method = "findByIdAndCompany_Id")
 	public ServiceTypeDTO updateServiceType(ServiceType updatedType){
 		ServiceType serviceType = repo.save(updatedType);
 		ServiceTypeDTO dto = Converter.toServiceTypeDTO(serviceType);
@@ -46,7 +47,8 @@ public class ServiceType_service {
 	}
 
 	@Transactional
-	@ExistsInDB(repository = ServiceType_repository.class, method = "findByIdAndCompany_Id")
+	@ExistsInDB(repository = ServiceType_repository.class,
+				method = "findByIdAndCompany_Id")
 	public void deleteServiceType(ServiceType serviceType){
 		int id = serviceType.getId();
 		int company_id = serviceType.getCompanyId();

@@ -30,7 +30,9 @@ public class Company_Controller {
 	private final Supplier_service supplier_S;
 
 
-	public Company_Controller(ServiceType_service serviceType_S, Role_service roleS,  Supplier_service supplier_S) {
+	public Company_Controller(ServiceType_service serviceType_S,
+							  Role_service roleS,
+							  Supplier_service supplier_S) {
 		this.serviceType_S = serviceType_S;
 		this.role_S = roleS;
 		this.supplier_S = supplier_S;
@@ -70,7 +72,9 @@ public class Company_Controller {
 	}
 
 	@PutMapping("/suppliers/update-supplier/")
-	public ResponseEntity<?> updateSupplier(@RequestBody SupplierDTO dto, @PathVariable(name="id") int id, HttpServletRequest request) throws SQLException{
+	public ResponseEntity<?> updateSupplier(@RequestBody SupplierDTO dto,
+											@PathVariable(name="id") int id,
+											HttpServletRequest request) throws SQLException{
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		dto.setId(id);
 		Supplier updatedSupp = Converter.toSupplier(dto, company_id);
@@ -109,7 +113,9 @@ public class Company_Controller {
 	}
 
 	@PutMapping("/roles/update-role/{id}")
-	public ResponseEntity<?> updateRole(@RequestBody RoleDTO dto, @PathVariable(name="id") int id, HttpServletRequest request) throws SQLException {
+	public ResponseEntity<?> updateRole(@RequestBody RoleDTO dto,
+										@PathVariable(name="id") int id,
+										HttpServletRequest request) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		dto.setId(id);
 		Role updatedRole = Converter.toRole(dto, company_id);
@@ -143,7 +149,9 @@ public class Company_Controller {
 	}
 
 	@PutMapping("/service-types/update-service-type/{id}")
-	public ResponseEntity<?> serviceTypes_P(HttpServletRequest request, @PathVariable(name="id") int id, @RequestBody ServiceTypeDTO dto) throws SQLException {
+	public ResponseEntity<?> serviceTypes_P(HttpServletRequest request,
+											@PathVariable(name="id") int id,
+											@RequestBody ServiceTypeDTO dto) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		dto.setId(id);
 		ServiceType updatedType = Converter.toServiceType(dto, company_id);

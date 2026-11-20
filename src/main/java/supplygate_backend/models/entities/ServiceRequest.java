@@ -23,12 +23,19 @@ public class ServiceRequest {
    String name;
    String description;
 
-   public ServiceRequest(int id, Company company, Set<ServiceType> types, String name, String description){
+   public ServiceRequest(int id,
+                         Company company,
+                         Set<ServiceType> types,
+                         String name,
+                         String description){
       this.id = id;
       this.company = company;
       this.types = types;
       this.name = name;
       this.description = description;
+   }
+
+   public ServiceRequest(){
    }
 
    public int getId(){

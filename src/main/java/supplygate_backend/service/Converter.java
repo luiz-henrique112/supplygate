@@ -14,7 +14,10 @@ public class Converter {
 	}
 
 	public static ServiceType toServiceType(ServiceTypeDTO dto, int company_id){
-		Company company =  new Company(company_id, null, null, null);
+		Company company =  new Company(company_id,
+				null,
+				null,
+				null);
 		ServiceType convertedType = new ServiceType();
 
 		convertedType.setName(dto.getName());
