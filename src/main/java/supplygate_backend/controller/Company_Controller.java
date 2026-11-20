@@ -31,7 +31,6 @@ public class Company_Controller {
 
 
 	public Company_Controller(ServiceType_service serviceType_S, Role_service roleS,  Supplier_service supplier_S) {
-
 		this.serviceType_S = serviceType_S;
 		this.role_S = roleS;
 		this.supplier_S = supplier_S;
@@ -58,19 +57,19 @@ public class Company_Controller {
 		return ResponseEntity.ok(supplier_S.createSupplier(newSupp));
 	}
 
-	@PostMapping("/suppliers/get-supplier/{id}")
+	@GetMapping("/suppliers/get-supplier/{id}")
 	public ResponseEntity<?> getSupplier(@PathVariable(name="id") int id, HttpServletRequest request) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		return ResponseEntity.ok(supplier_S.getSupplier(id, company_id));
 	}
 
-	@PostMapping("/suppliers/get-suppliers/")
+	@GetMapping("/suppliers/get-suppliers/")
 	public ResponseEntity<?> getSuppliers(HttpServletRequest request) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		return ResponseEntity.ok(supplier_S.getAll(company_id));
 	}
 
-	@PostMapping("/suppliers/update-supplier/")
+	@PutMapping("/suppliers/update-supplier/")
 	public ResponseEntity<?> updateSupplier(@RequestBody SupplierDTO dto, @PathVariable(name="id") int id, HttpServletRequest request) throws SQLException{
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		dto.setId(id);
@@ -78,7 +77,7 @@ public class Company_Controller {
 		return ResponseEntity.ok(supplier_S.updateSupplier(updatedSupp, company_id));
 	}
 
-	@PostMapping("/suppliers/delete-supplier/")
+	@DeleteMapping("/suppliers/delete-supplier/")
 	public ResponseEntity<?> deleteSupplier(@PathVariable(name="id") int id, HttpServletRequest request) throws SQLException{
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		SupplierDTO dto = new SupplierDTO();
@@ -151,7 +150,6 @@ public class Company_Controller {
 
 		return ResponseEntity.ok(serviceType_S.updateServiceType(updatedType));
 	}
-
 
 	@DeleteMapping("/service-types/delete-service-type/{id}")
 	public ResponseEntity<?> delete_serviceType(HttpServletRequest request, @PathVariable(name = "id") int id){

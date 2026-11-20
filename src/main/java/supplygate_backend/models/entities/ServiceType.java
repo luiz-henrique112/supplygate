@@ -26,6 +26,13 @@ public class ServiceType {
             inverseJoinColumns = @JoinColumn(name = "role_id"))
     private Set<Role> roles;
 
+    @ManyToMany
+    @JoinTable(
+            name = "serviceType_requests",
+            joinColumns = @JoinColumn(name = "serviceType_id"),
+            inverseJoinColumns = @JoinColumn(name = "request_id"))
+    private Set<ServiceRequest> reqs;
+
    public ServiceType(){
 
    }
@@ -33,11 +40,13 @@ public class ServiceType {
    public ServiceType(int id,
                       Company company,
                       Set<Role> roles,
+                      Set<ServiceRequest> reqs,
                       String name,
                       String description){
        this.id = id;
        this.company = company;
        this.roles = roles;
+       this.reqs = reqs;
        this.name = name;
        this.description = description;
    }
@@ -74,4 +83,19 @@ public class ServiceType {
       return company;
    }
    public void setCompany(Company newCompany) { company = newCompany;}
+
+    public Set<ServiceRequest> getReqs(){
+       return this.reqs;
+    }
+    public void setReqs(Set<ServiceRequest> reqs) {
+        this.reqs = reqs;
+    }
+
+    public Set<Role> getRoles() {
+        return roles;
+    }
+
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles;
+    }
 }

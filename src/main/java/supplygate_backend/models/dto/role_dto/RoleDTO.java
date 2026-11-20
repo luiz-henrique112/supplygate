@@ -6,7 +6,6 @@ import java.util.Set;
 
 public class RoleDTO {
 	private int id;
-	private int serviceTypeId;
 	private String name;
 	private Set<ServiceType> types;
 

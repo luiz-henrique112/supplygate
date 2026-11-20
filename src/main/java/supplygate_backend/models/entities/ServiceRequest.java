@@ -1,67 +1,72 @@
 package supplygate_backend.models.entities;
 
 
-import jakarta.persistence.Entity;
-import org.springframework.data.annotation.Id;
+import jakarta.persistence.*;
 import org.springframework.stereotype.Repository;
 
+import java.util.Set;
+
+@Entity
 public class ServiceRequest {
 
-   int id;
-   int company_id;
-   int serviceType_id;
+   @Id
+   @GeneratedValue(strategy = GenerationType.IDENTITY)
+   private int id;
+
+   @ManyToOne
+   @JoinColumn(name = "company_id")
+   private Company company;
+
+   @ManyToMany(mappedBy = "serviceType_requests")
+   private Set<ServiceType> types;
 
    String name;
    String description;
 
-   public ServiceRequest(int id, int company_id, int serviceType_id, int role_id, String name, String description){
+   public ServiceRequest(int id, Company company, Set<ServiceType> types, String name, String description){
       this.id = id;
-      this.company_id = company_id;
-      //this.role_id = role_id;                    !!!!!! Isso vai ser pra caso se eu for implementar uma lista de roles que cada supplygate_backend.service é visível, sendo que só vou ver quais roles tem o supplygate_backend.service type igual ao do supplygate_backend.service
-      this.serviceType_id = serviceType_id;
+      this.company = company;
+      this.types = types;
       this.name = name;
       this.description = description;
    }
 
-   public int getID(){
+   public int getId(){
       return this.id;
    }
-   public void setID(int id){
+   public void setId(int id){
       this.id = id;
    }
 
-   public int getCompanyID(){
-      return this.company_id;
+   public Company getCompany() {
+      return this.company;
    }
-   public void setCompanyID(int company_id){
-      this.company_id = company_id;
-   }
-
-   /*public int get_roleID(){
-      return this.role_id;
-   }
-   public void set_roleID(int role_id){
-      this.role_id = role_id;
-   }*/
-
-   public int get_serviceTypeID(){
-      return this.serviceType_id;
-   }
-   public void set_serviceTypeID(int serviceType_id){
-      this.serviceType_id = serviceType_id;
+   public void setCompany(Company company) {
+      this.company = company;
    }
 
-   public String get_name(){
+   public int getCompanyId(){
+      return this.company.getId();
+   }
+   public void setCompanyId(int company_id){
+      this.company.setId(company_id);
+   }
+
+   public String getName(){
       return this.name;
    }
-   public void set_name(String name){
+   public void setName(String name){
       this.name = name;
    }
 
-   public String get_description(){
+   public Set<ServiceType> getServiceTypes() { return types;}
+   public void setServiceTypes(Set<ServiceType> serviceTypes) { this.types = serviceTypes; }
+
+
+   public String getDescription(){
       return this.description;
    }
-   public void set_description(String description){
+   public void setDescription(String description){
       this.description = description;
    }
 }
