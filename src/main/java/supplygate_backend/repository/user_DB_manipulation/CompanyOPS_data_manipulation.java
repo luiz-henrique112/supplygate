@@ -1,3 +1,4 @@
+/*
 package supplygate_backend.repository.user_DB_manipulation;
 
 import supplygate_backend.rules.exceptions.InvalidCredentials;
@@ -33,7 +34,9 @@ public class CompanyOPS_data_manipulation {
 
 						company_data.setId(id);
 						company_data.set_name(name);
-						company_data.setEmail(email);
+						company_data.setEmail(email);*/
+/**//*
+
 						company_data.setPassword(password);
 					} else {
 						throw new InvalidCredentials("Credentials not found, try again.");
@@ -73,3 +76,4 @@ enum Action {
 		return query;
 	}
 }
+*/

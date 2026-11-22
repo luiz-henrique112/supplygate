@@ -20,60 +20,99 @@ public class ServiceRequest {
    @ManyToMany(mappedBy = "serviceType_requests")
    private Set<ServiceType> types;
 
-   String name;
-   String description;
+   private Status status;
+   private String name;
+   private String description;
 
    public ServiceRequest(int id,
                          Company company,
                          Set<ServiceType> types,
+                         Status status,
                          String name,
-                         String description){
+                         String description) {
       this.id = id;
       this.company = company;
       this.types = types;
+      this.status = status;
       this.name = name;
       this.description = description;
    }
 
-   public ServiceRequest(){
+  public ServiceRequest() {
    }
 
-   public int getId(){
+   public int getId() {
       return this.id;
    }
-   public void setId(int id){
+
+   public void setId(int id) {
       this.id = id;
    }
 
    public Company getCompany() {
       return this.company;
    }
+
    public void setCompany(Company company) {
       this.company = company;
    }
 
-   public int getCompanyId(){
+   public int getCompanyId() {
       return this.company.getId();
    }
-   public void setCompanyId(int company_id){
+
+   public void setCompanyId(int company_id) {
       this.company.setId(company_id);
    }
 
-   public String getName(){
+   public String getName() {
       return this.name;
    }
-   public void setName(String name){
+
+   public void setName(String name) {
       this.name = name;
    }
 
-   public Set<ServiceType> getServiceTypes() { return types;}
-   public void setServiceTypes(Set<ServiceType> serviceTypes) { this.types = serviceTypes; }
+   public Set<ServiceType> getServiceTypes() {
+      return types;
+   }
+
+   public void setServiceTypes(Set<ServiceType> serviceTypes) {
+      this.types = serviceTypes;
+   }
 
 
-   public String getDescription(){
+   public String getDescription() {
       return this.description;
    }
-   public void setDescription(String description){
+
+   public void setDescription(String description) {
       this.description = description;
    }
+
+   public String getStatus() {
+      return status.getStatus();
+   }
+   public void setStatus(Status newStatus){
+      this.status = newStatus;
+   }
 }
+
+
+enum Status {
+      OPEN("OPEN"),
+      IN_PROGRESS("IN_PROGRESS"),
+      COMPLETED("COMPLETED"),
+      CANCELLED("CANCELLED");
+
+      private final String status;
+
+      Status(String status) {
+         this.status = status;
+      }
+
+      public String getStatus() {
+         return this.status;
+      }
+}
+

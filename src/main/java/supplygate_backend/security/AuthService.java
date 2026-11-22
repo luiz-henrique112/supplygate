@@ -33,29 +33,6 @@ public class AuthService {
 		};
 	}
 
-	/*private Map<String, String> loginSupplier(Login_DTO login) throws SQLException {
-
-		Supplier_data_manipulation supplierData = new Supplier_data_manipulation();
-
-		Supplier supplier = new Supplier(
-				0,
-				0,
-				0,
-				login.getName(),
-				login.getEmail(),
-				login.getPassword()
-		);
-
-		supplierData.login(supplier);
-		Supplier supplierDB = supplierData.get_supplierData();
-		String token = jwtService.generateToken_supplier(supplierDB);
-
-		return Map.of(
-				"token", token,
-				"userType", "supplier"
-		);
-	}*/
-
 	private Map<String, String> loginCompany(Login_DTO login) throws SQLException {
 
 		CompanyOPS_data_manipulation companyData = new CompanyOPS_data_manipulation();

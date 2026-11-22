@@ -13,8 +13,6 @@ public interface ServiceRequest_repository extends JpaRepository<ServiceType, Lo
 
 	List<ServiceRequest> findAllByCompany_Id(int company_id);
 
-	Optional<ServiceRequest> findById(int id);
-
 	Optional<ServiceRequest> findByIdAndCompany_Id(int id, int company_id);
 
 	void deleteByIdCompany_Id(int id, int company_id);
