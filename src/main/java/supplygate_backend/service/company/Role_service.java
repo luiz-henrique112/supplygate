@@ -67,7 +67,7 @@ public class Role_service {
 		repo.deleteByIdCompany_Id(id, company_id);
 	}
 
-	public Role getRoleData(Role role, int company_id){
+	 private Role getRoleData(Role role, int company_id){
 		Role DBrole = repo.findByIdAndCompany_Id(role.getId(), company_id)
 				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
 

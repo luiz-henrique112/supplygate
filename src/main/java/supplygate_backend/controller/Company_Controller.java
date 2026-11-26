@@ -156,7 +156,7 @@ public class Company_Controller {
 		dto.setId(id);
 		ServiceType updatedType = Converter.toServiceType(dto, company_id);
 
-		return ResponseEntity.ok(serviceType_S.updateServiceType(updatedType));
+		return ResponseEntity.ok(serviceType_S.updateServiceType(updatedType, company_id));
 	}
 
 	@DeleteMapping("/service-types/delete-service-type/{id}")
