@@ -20,6 +20,8 @@ public class ServiceRequest {
    @ManyToMany(mappedBy = "serviceType_requests")
    private Set<ServiceType> types;
 
+   @Enumerated(EnumType.STRING)
+   @Column(nullable = false)
    private Status status;
    private String name;
    private String description;
@@ -74,7 +76,7 @@ public class ServiceRequest {
    }
 
    public Set<ServiceType> getServiceTypes() {
-      return types;
+      return this.types;
    }
 
    public void setServiceTypes(Set<ServiceType> serviceTypes) {
@@ -91,7 +93,7 @@ public class ServiceRequest {
    }
 
    public String getStatus() {
-      return status.getStatus();
+      return this.status.getStatus();
    }
    public void setStatus(Status newStatus){
       this.status = newStatus;

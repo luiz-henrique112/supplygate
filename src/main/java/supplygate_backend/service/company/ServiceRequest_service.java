@@ -1,10 +1,36 @@
 package supplygate_backend.service.company;
 
+import org.springframework.stereotype.Service;
+import supplygate_backend.models.dto.serviceRequest_dto.ServiceRequestDTO;
+import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
+import supplygate_backend.models.entities.ServiceRequest;
+import supplygate_backend.models.entities.ServiceType;
+import supplygate_backend.repository.service.ServiceRequest_repository;
+import supplygate_backend.repository.service.ServiceType_repository;
+import supplygate_backend.service.Converter;
+
+import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
+@Service
 public class ServiceRequest_service {
-	public Map<String, String> getData(String company_id) {
+	private ServiceRequest_repository repo;
 
-		return null;
+	public ServiceRequest_service(ServiceRequest_repository repo) {
+		this.repo = repo;
 	}
+
+	public Map<Integer, ServiceRequestDTO> getAll(int company_id){
+		Map<Integer, ServiceRequestDTO> response = new HashMap<>();
+		List<ServiceRequest> reqs = repo.findAllByCompany_Id(company_id);
+
+		for(ServiceRequest req : reqs){
+			ServiceRequestDTO dto = Converter.toServiceRequestDTO(req);
+			response.put(dto.getId(), dto);
+		}
+
+		return response;
+	}
+
 }

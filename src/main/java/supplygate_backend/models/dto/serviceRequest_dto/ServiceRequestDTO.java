@@ -1,11 +1,15 @@
 package supplygate_backend.models.dto.serviceRequest_dto;
+import supplygate_backend.models.entities.ServiceType;
 import supplygate_backend.models.entities.Status;
+
+import java.util.Set;
 
 public class ServiceRequestDTO {
 	private int id;
 	private String name;
 	private String description;
-	private Status status;
+	private String status;
+	private Set<ServiceType> types;
 
 	public ServiceRequestDTO() {}
 
@@ -19,9 +23,16 @@ public class ServiceRequestDTO {
 	public void setId(int newId){ this.id = newId;}
 
 	public String getStatus() {
-		return status.getStatus();
+		return this.status;
 	}
-	public void setStatus(Status newStatus){
+	public void setStatus(String newStatus){
 		this.status = newStatus;
+	}
+	public Set<ServiceType> getServiceTypes() {
+		return this.types;
+	}
+
+	public void setServiceTypes(Set<ServiceType> serviceTypes) {
+		this.types = serviceTypes;
 	}
 }

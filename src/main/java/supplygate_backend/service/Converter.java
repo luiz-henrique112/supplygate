@@ -1,12 +1,11 @@
 package supplygate_backend.service;
 
 import supplygate_backend.models.dto.role_dto.RoleDTO;
+import supplygate_backend.models.dto.serviceRequest_dto.ServiceRequestDTO;
 import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
+import supplygate_backend.models.dto.service_dto.Service_register_DTO;
 import supplygate_backend.models.dto.supplier_dto.SupplierDTO;
-import supplygate_backend.models.entities.Company;
-import supplygate_backend.models.entities.Role;
-import supplygate_backend.models.entities.ServiceType;
-import supplygate_backend.models.entities.Supplier;
+import supplygate_backend.models.entities.*;
 
 public class Converter {
 	public Converter(){
@@ -77,6 +76,30 @@ public class Converter {
 		dto.setName(supp.getName());
 		dto.setRoles(supp.getRoles());
 		return dto;
+	}
+
+	public static ServiceRequestDTO toServiceRequestDTO(ServiceRequest req){
+		ServiceRequestDTO dto = new ServiceRequestDTO();
+
+		dto.setId(req.getId());
+		dto.setName(req.getName());
+		dto.setDescription(req.getDescription());
+		dto.setStatus(req.getStatus());
+
+		return dto;
+	}
+
+	public ServiceRequest toServiceRequest(ServiceRequestDTO dto, int company_id){
+		ServiceRequest req = new ServiceRequest();
+
+		Company reqComp = new Company();
+		req.setCompany(reqComp);
+
+		req.setId(dto.getId());
+		req.setName(dto.getName());
+		req.setDescription(dto.getDescription());
+		req.setStatus(Status.valueOf(dto.getStatus().toUpperCase()));
+		req.setServiceTypes(dto.getServiceTypes());
 	}
 
 	// ⚠️ ATENÇÃO (ler antes de mexer neste metodo):
