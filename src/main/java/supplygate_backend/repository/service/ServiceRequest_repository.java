@@ -9,11 +9,11 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public interface ServiceRequest_repository extends JpaRepository<ServiceType, Long> {
+public interface ServiceRequest_repository extends JpaRepository<ServiceRequest, Long> {
 
 	List<ServiceRequest> findAllByCompany_Id(int company_id);
 
 	Optional<ServiceRequest> findByIdAndCompany_Id(int id, int company_id);
 
-	void deleteByIdCompany_Id(int id, int company_id);
+	void deleteByIdAndCompany_Id(int id, int company_id);
 }

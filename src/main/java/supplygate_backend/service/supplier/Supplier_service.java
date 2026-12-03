@@ -62,7 +62,7 @@ public class Supplier_service {
    public void deleteSupplier(Supplier supp){
       int id = supp.getId();
       int company_id = supp.getCompanyId();
-      repo.deleteByIdCompany_Id(id, company_id);
+      repo.deleteByIdAndCompany_Id(id, company_id);
    }
 
    private Supplier getSupplierData(Supplier supp, int company_id){

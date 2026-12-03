@@ -14,5 +14,5 @@ public interface Supplier_repository extends JpaRepository<Supplier, Long> {
 
 	List<Supplier> findAllByCompany_Id(int company_id);
 
-	void deleteByIdCompany_Id(int id, int company_id);
+	void deleteByIdAndCompany_Id(int id, int company_id);
 }

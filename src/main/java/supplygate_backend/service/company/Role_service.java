@@ -64,7 +64,7 @@ public class Role_service {
 	public void deleteRole(Role role){
 		int id = role.getId();
 		int company_id = role.getCompanyID();
-		repo.deleteByIdCompany_Id(id, company_id);
+		repo.deleteByIdAndCompany_Id(id, company_id);
 	}
 
 	 private Role getRoleData(Role role, int company_id){

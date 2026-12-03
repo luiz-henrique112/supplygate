@@ -14,6 +14,6 @@ public interface Role_repository extends JpaRepository<Role, Long> {
 
 	List<Role> findAllByCompany_Id(int company_id);
 
-	void deleteByIdCompany_Id(int id, int company_id);
+	void deleteByIdAndCompany_Id(int id, int company_id);
 }
 

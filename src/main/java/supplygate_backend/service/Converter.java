@@ -100,6 +100,8 @@ public class Converter {
 		req.setDescription(dto.getDescription());
 		req.setStatus(Status.valueOf(dto.getStatus().toUpperCase()));
 		req.setServiceTypes(dto.getServiceTypes());
+
+		return req;
 	}
 
 	// ⚠️ ATENÇÃO (ler antes de mexer neste metodo):
