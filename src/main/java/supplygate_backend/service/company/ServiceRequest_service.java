@@ -1,12 +1,15 @@
 package supplygate_backend.service.company;
 
+import org.springframework.transaction.annotation.*;
 import org.springframework.stereotype.Service;
 import supplygate_backend.models.dto.serviceRequest_dto.ServiceRequestDTO;
 import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
 import supplygate_backend.models.entities.ServiceRequest;
 import supplygate_backend.models.entities.ServiceType;
+import supplygate_backend.models.entities.Status;
 import supplygate_backend.repository.service.ServiceRequest_repository;
 import supplygate_backend.repository.service.ServiceType_repository;
+import supplygate_backend.rules.annotations.ExistsInDB;
 import supplygate_backend.service.Converter;
 
 import java.util.HashMap;
@@ -15,7 +18,7 @@ import java.util.Map;
 
 @Service
 public class ServiceRequest_service {
-	private ServiceRequest_repository repo;
+	private  ServiceRequest_repository repo;
 
 	public ServiceRequest_service(ServiceRequest_repository repo) {
 		this.repo = repo;
@@ -33,4 +36,22 @@ public class ServiceRequest_service {
 		return response;
 	}
 
+	public ServiceRequestDTO createRequest(ServiceRequest newReq){
+		if(newReq.getStatus() == null){
+			newReq.setStatus(Status.OPEN);
+		}
+
+		ServiceRequest req = repo.save(newReq);
+		ServiceRequestDTO dto = Converter.toServiceRequestDTO(req);
+		return dto;
+	}
+
+	@Transactional
+	@ExistsInDB(repository = ServiceRequest_repository.class,
+			method = "findByIdAndCompany_Id")
+	public void deleteServiceRequest(ServiceRequest req){
+		int id = req.getId();
+		int company_id = req.getCompanyId();
+		repo.deleteByIdAndCompany_Id(id, company_id);
+	}
 }
