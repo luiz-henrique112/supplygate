@@ -10,6 +10,7 @@ import supplygate_backend.models.entities.Status;
 import supplygate_backend.repository.service.ServiceRequest_repository;
 import supplygate_backend.repository.service.ServiceType_repository;
 import supplygate_backend.rules.annotations.ExistsInDB;
+import supplygate_backend.rules.exceptions.ElementNotFound;
 import supplygate_backend.service.Converter;
 
 import java.util.HashMap;

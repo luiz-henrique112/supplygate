@@ -92,8 +92,8 @@ public class ServiceRequest {
       this.description = description;
    }
 
-   public String getStatus() {
-      return this.status.getStatus();
+   public Status getStatus() {
+      return this.status;
    }
    public void setStatus(Status newStatus){
       this.status = newStatus;
