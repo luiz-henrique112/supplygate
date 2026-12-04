@@ -50,9 +50,34 @@ public class ServiceRequest_service {
 	@Transactional
 	@ExistsInDB(repository = ServiceRequest_repository.class,
 			method = "findByIdAndCompany_Id")
+	public ServiceRequestDTO updateServiceRequest(ServiceRequest req, int company_id){
+		ServiceRequest updatedReq = getReqData(req, company_id);
+		ServiceRequest request = repo.save(updatedReq);
+		ServiceRequestDTO dto = Converter.toServiceRequestDTO(request);
+		return dto;
+	}
+
+	@Transactional
+	@ExistsInDB(repository = ServiceRequest_repository.class,
+			method = "findByIdAndCompany_Id")
 	public void deleteServiceRequest(ServiceRequest req){
 		int id = req.getId();
 		int company_id = req.getCompanyId();
 		repo.deleteByIdAndCompany_Id(id, company_id);
+	}
+
+	private ServiceRequest getReqData(ServiceRequest req, int company_id){
+		ServiceRequest DBreq = repo.findByIdAndCompany_Id(req.getId(), company_id)
+				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
+
+		String name = req.getName();
+		String description = req.getDescription();
+		Status status = req.getStatus();
+
+		DBreq.setName(name);
+		DBreq.setDescription(description);
+		DBreq.setStatus(status);
+
+		return DBreq;
 	}
 }

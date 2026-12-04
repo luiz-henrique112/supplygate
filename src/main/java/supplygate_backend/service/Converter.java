@@ -84,7 +84,7 @@ public class Converter {
 		dto.setId(req.getId());
 		dto.setName(req.getName());
 		dto.setDescription(req.getDescription());
-		dto.setStatus(req.getStatus());
+		dto.setStatus(req.getStatus().getStatus());
 
 		return dto;
 	}
