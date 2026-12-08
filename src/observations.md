@@ -82,4 +82,33 @@ public Supplier updateSupplier(Supplier updated) {
 - Completar a entidade recebida (`updated.setRoles(existing.getRoles())`) funciona, mas obriga a remendar cada campo que o DTO não cobre. Copiar os campos do DTO pra entidade existente escala melhor.
 
 ### Teste a escrever
-Criar um supplier com roles, atualizar só o nome e conferir que os roles continuam vinculados.
+Criar um supplier com roles, atualizar só o nome e conferir que os roles continuam vinculados.## Criação de ServiceRequest: os service types vêm no corpo, como array de IDs
+
+Na criação de uma `ServiceRequest`, os `ServiceType` dela precisam vir junto na requisição, e o formato escolhido é um **array de números (IDs)** no corpo JSON:
+
+```json
+{
+  "title": "Transporte de equipamentos",
+  "description": "Levar equipamentos da unidade A para a B",
+  "priority": "HIGH",
+  "date": "2026-12-10",
+  "serviceTypeIds": [1, 4, 7]
+}
+```
+
+### No DTO
+- Campo `List<Integer> serviceTypeIds` (os ids do projeto são `int`).
+- `@NotEmpty` no array: uma request precisa de pelo menos um type.
+- **Não vêm do corpo:** `company_id` (sai do token, via `AuthFilter`) e `status` (a Service fixa `OPEN` na criação).
+
+### Na Service
+Os IDs do cliente são input **não confiável**, como qualquer outro ID:
+1. Deduplicar os IDs recebidos (um `Set`).
+2. Carregar os `ServiceType` filtrando pela empresa (`findByIdAndCompanyId` por ID, ou uma busca em lote filtrando por `company_id`).
+3. Se a quantidade encontrada for diferente da quantidade de IDs distintos recebidos, lançar `ElementNotFound` com a mensagem genérica de sempre. Não informar **qual** ID falhou, pra não diferenciar "não existe" de "existe, mas é de outra empresa".
+4. Montar a entidade com os `ServiceType` carregados (gerenciados) e salvar, dentro de `@Transactional`.
+
+### Decisão de domínio a atualizar
+- Definir a regra de **matching** para requests com vários types. Por exemplo: o fornecedor precisa cobrir todas as roles da **união** das roles de todos os types? Essa decisão muda a query do matching.
+
+

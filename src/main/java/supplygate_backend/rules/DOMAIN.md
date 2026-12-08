@@ -22,3 +22,11 @@ CANCELLED CANCELLED
 ---
 
 
+
+
+## Relações
+- `Supplier` N:M `Role` (dono: `Supplier`)
+- `ServiceType` N:M `Role` (dono: `ServiceType`)
+- `ServiceRequest` N:M `ServiceType` (dono: `ServiceRequest`): uma request tem **um ou mais** types, no mínimo um
+- `ServiceRequest` N:1 `Company`
+- `Application` N:1 `Supplier` e N:1 `ServiceRequest`
