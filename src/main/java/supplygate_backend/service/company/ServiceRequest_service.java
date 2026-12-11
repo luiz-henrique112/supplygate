@@ -37,6 +37,14 @@ public class ServiceRequest_service {
 		return response;
 	}
 
+	public ServiceRequestDTO getRequest(int id, int company_id){
+		ServiceRequest req = repo.findByIdAndCompany_Id(id, company_id)
+				.orElseThrow(() -> new ElementNotFound("Requisição não encontrada"));
+
+		ServiceRequestDTO dto = Converter.toServiceRequestDTO(req);
+		return dto;
+	}
+
 	public ServiceRequestDTO createRequest(ServiceRequest newReq){
 		if(newReq.getStatus() == null){
 			newReq.setStatus(Status.OPEN);
