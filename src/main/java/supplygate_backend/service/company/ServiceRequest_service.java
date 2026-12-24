@@ -45,9 +45,10 @@ public class ServiceRequest_service {
 		return dto;
 	}
 
-	public ServiceRequestDTO createRequest(ServiceRequest newReq){
+	public ServiceRequestDTO createRequest(ServiceRequest newReq, Set<Integer> INTtypes, int company_id){
+		Set<ServiceType> types = getTypes(INTtypes, company_id);
+		newReq.setServiceTypes(types);
 		newReq.setStatus(Status.OPEN);
-
 		ServiceRequest req = repo.save(newReq);
 		ServiceRequestDTO dto = Converter.toServiceRequestDTO(req);
 		return dto;
