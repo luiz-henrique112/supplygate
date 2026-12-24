@@ -81,9 +81,11 @@ public class ServiceRequest_service {
 		String description = req.getDescription();
 		Status status = req.getStatus();
 
-		DBreq.setName(name);
-		DBreq.setDescription(description);
-		DBreq.setStatus(status);
+		if(!DBreq.getStatus().equals(Status.COMPLETED)){
+			DBreq.setName(name);
+			DBreq.setDescription(description);
+			DBreq.setStatus(status);
+		}
 
 		return DBreq;
 	}
