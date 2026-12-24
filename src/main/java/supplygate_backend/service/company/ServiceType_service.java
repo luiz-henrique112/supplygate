@@ -59,9 +59,13 @@ public class ServiceType_service {
 		repo.deleteByIdAndCompany_Id(id, company_id);
 	}
 
+	public ServiceType_repository getTypeRepo(){
+		return this.repo;
+	}
+
 	private ServiceType getTypeData(ServiceType type, int company_id){
 		ServiceType DBtype = repo.findByIdAndCompany_Id(type.getId(), company_id)
-				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
+				.orElseThrow(() -> new ElementNotFound("Service Type não encontrado"));
 
 		String name = type.getName();
 		int id = type.getId();

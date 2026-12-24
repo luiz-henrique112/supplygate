@@ -13,16 +13,16 @@ import supplygate_backend.rules.annotations.ExistsInDB;
 import supplygate_backend.rules.exceptions.ElementNotFound;
 import supplygate_backend.service.Converter;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 @Service
 public class ServiceRequest_service {
-	private  ServiceRequest_repository repo;
+	private ServiceRequest_repository repo;
+	private ServiceType_service typeService;
 
-	public ServiceRequest_service(ServiceRequest_repository repo) {
+	public ServiceRequest_service(ServiceRequest_repository repo, ServiceType_service typeService) {
 		this.repo = repo;
+		this.typeService = typeService;
 	}
 
 	public Map<Integer, ServiceRequestDTO> getAll(int company_id){
@@ -46,9 +46,7 @@ public class ServiceRequest_service {
 	}
 
 	public ServiceRequestDTO createRequest(ServiceRequest newReq){
-		if(newReq.getStatus() == null){
-			newReq.setStatus(Status.OPEN);
-		}
+		newReq.setStatus(Status.OPEN);
 
 		ServiceRequest req = repo.save(newReq);
 		ServiceRequestDTO dto = Converter.toServiceRequestDTO(req);
@@ -76,7 +74,7 @@ public class ServiceRequest_service {
 
 	private ServiceRequest getReqData(ServiceRequest req, int company_id){
 		ServiceRequest DBreq = repo.findByIdAndCompany_Id(req.getId(), company_id)
-				.orElseThrow(() -> new ElementNotFound("Role não encontrada"));
+				.orElseThrow(() -> new ElementNotFound("Requisição não encontrada"));
 
 		String name = req.getName();
 		String description = req.getDescription();
@@ -88,4 +86,15 @@ public class ServiceRequest_service {
 
 		return DBreq;
 	}
-}
+
+	private Set<ServiceType> getTypes(Set<Integer> INTtypes, int company_id){
+		ServiceType_repository typeRepo = typeService.getTypeRepo();
+		Set<ServiceType> types = new HashSet<>();;
+
+		for (int type : INTtypes){
+			ServiceType DBtype = typeRepo.findByIdAndCompany_Id(type, company_id).orElseThrow(() -> new ElementNotFound("Service type não encontrado"));
+			types.add(DBtype);
+		}
+
+		return types;
+	}
