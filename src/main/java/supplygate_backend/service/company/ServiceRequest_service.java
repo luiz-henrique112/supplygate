@@ -98,3 +98,4 @@ public class ServiceRequest_service {
 
 		return types;
 	}
+}
