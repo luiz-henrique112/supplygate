@@ -104,11 +104,4 @@ public class Converter {
 		return req;
 	}
 
-	// ⚠️ ATENÇÃO (ler antes de mexer neste metodo):
-	// A entidade que chega aqui vem do converter e é PARCIAL: só tem o que o DTO trouxe.
-	// Dar save(updated) direto SOBRESCREVE com null/0 tudo que o DTO não carrega
-	// (roles, senha, company...) e pode apagar os vínculos em supplier_roles sem dar erro.
-	// Por isso: carregar a entidade existente (findByIdAndCompanyId) e copiar SÓ os campos
-	// do DTO nela. Os roles ficam intocados e são mexidos apenas por atribuirRole/removerRole.
-	// Precisa de @Transactional (o Set<Role> é lazy).
 }

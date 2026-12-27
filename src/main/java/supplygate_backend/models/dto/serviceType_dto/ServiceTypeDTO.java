@@ -1,10 +1,16 @@
 package supplygate_backend.models.dto.serviceType_dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class ServiceTypeDTO {
-	private int company_id;
 	private int id;
+
+	@NotBlank
+	@Size(max = 50)
 	private String name;
+
+	@Size(max = 300)
 	private String description;
 
 	public ServiceTypeDTO() {}
@@ -15,7 +21,6 @@ public class ServiceTypeDTO {
 	public String getDescription() { return description; }
 	public void setDescription(String description) { this.description = description; }
 
-	public int getId(){return this.id;}
-	public void setId(int newId){ this.id = newId;}
-
+	public int getId() { return this.id; }
+	public void setId(int newId) { this.id = newId; }
 }
