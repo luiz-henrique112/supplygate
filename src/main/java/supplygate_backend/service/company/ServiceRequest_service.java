@@ -11,6 +11,7 @@ import supplygate_backend.repository.service.ServiceRequest_repository;
 import supplygate_backend.repository.service.ServiceType_repository;
 import supplygate_backend.rules.annotations.ExistsInDB;
 import supplygate_backend.rules.exceptions.ElementNotFound;
+import supplygate_backend.rules.exceptions.InvalidOperation;
 import supplygate_backend.service.Converter;
 
 import java.util.*;
@@ -81,10 +82,15 @@ public class ServiceRequest_service {
 		String description = req.getDescription();
 		Status status = req.getStatus();
 
-		if(!DBreq.getStatus().equals(Status.COMPLETED)){
+		if(updateValidation(name,
+							description,
+							status,
+							DBreq)){
 			DBreq.setName(name);
 			DBreq.setDescription(description);
 			DBreq.setStatus(status);
+		} else {
+			throw new InvalidOperation("Operação inválida");
 		}
 
 		return DBreq;
@@ -92,7 +98,7 @@ public class ServiceRequest_service {
 
 	private Set<ServiceType> getTypes(Set<Integer> INTtypes, int company_id){
 		ServiceType_repository typeRepo = typeService.getTypeRepo();
-		Set<ServiceType> types = new HashSet<>();;
+		Set<ServiceType> types = new HashSet<>();
 
 		for (int type : INTtypes){
 			ServiceType DBtype = typeRepo.findByIdAndCompany_Id(type, company_id).orElseThrow(() -> new ElementNotFound("Service type não encontrado"));
@@ -100,5 +106,22 @@ public class ServiceRequest_service {
 		}
 
 		return types;
+	}
+
+	private boolean updateValidation(String newName,
+							 String newDescription,
+							 Status newStatus,
+							 ServiceRequest DBreq){
+		Status status = DBreq.getStatus();
+
+		return switch(status){
+			case OPEN -> true;
+
+			case CANCELLED, COMPLETED -> false;
+
+			case IN_PROGRESS -> DBreq.getName().equals(newName) &&
+								DBreq.getDescription().equals(newDescription) &&
+								(newStatus.equals(Status.CANCELLED) || newStatus.equals(Status.COMPLETED));
+		};
 	}
 }

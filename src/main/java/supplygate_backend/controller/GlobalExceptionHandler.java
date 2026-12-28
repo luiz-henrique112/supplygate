@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import supplygate_backend.rules.exceptions.AuthenticationFailedException;
 import supplygate_backend.rules.exceptions.ElementNotFound;
 import supplygate_backend.rules.exceptions.InvalidCredentials;
+import supplygate_backend.rules.exceptions.InvalidOperation;
 
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -17,6 +18,12 @@ public class GlobalExceptionHandler {
 
 	@ExceptionHandler(InvalidCredentials.class)
 	public ResponseEntity<?> login(InvalidCredentials e){
+		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
+				"error", e.getMessage()
+		));
+	}
+@ExceptionHandler(InvalidOperation.class)
+	public ResponseEntity<?> updateRequest(InvalidOperation e){
 		return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of(
 				"error", e.getMessage()
 		));
