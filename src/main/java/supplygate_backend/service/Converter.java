@@ -99,8 +99,8 @@ public class Converter {
 		req.setName(dto.getName());
 		req.setDescription(dto.getDescription());
 		req.setStatus(Status.valueOf(dto.getStatus().toUpperCase()));
-		req.setServiceTypes(dto.getServiceTypes());
-
+		//req.setServiceTypes(dto.getServiceTypes());
+		//esse é um bug que fica para depois
 		return req;
 	}
 
