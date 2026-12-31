@@ -176,13 +176,13 @@ public class Company_Controller {
 		return ResponseEntity.noContent().build();
 	}
 	//CONSERTAR NOME DESSA URL NO REACT/FRONT
-	@PostMapping("/service-requests/get-service-requests")
+	@GetMapping("/service-requests/get-service-requests")
 	public ResponseEntity<?> getRequests(HttpServletRequest request) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		return ResponseEntity.ok(req_S.getAll(company_id));
 	}
 
-@PostMapping("/service-requests/get-service-request/{id}")
+	@GetMapping("/service-requests/get-service-request/{id}")
 	public ResponseEntity<?> getRequest(HttpServletRequest request, @PathVariable(name = "id") int id) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		return ResponseEntity.ok(req_S.getRequest(id, company_id));
@@ -196,6 +196,17 @@ public class Company_Controller {
 		ServiceRequest req = Converter.toServiceRequest(dto, company_id);
 
 		return ResponseEntity.ok(req_S.createRequest(req, typesIds, company_id));
+	}
+
+	@PutMapping("/service-requests/update-service-request")
+	public ResponseEntity<?> update_request(HttpServletRequest request,
+											@PathVariable(name="id") int id,
+											@RequestBody ServiceRequestDTO dto) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		dto.setId(id);
+		ServiceRequest req = Converter.toServiceRequest(dto, company_id);
+
+		return ResponseEntity.ok(req_S.updateServiceRequest(req, company_id));
 	}
 
 	@PostMapping("/new-supplier")
