@@ -89,18 +89,17 @@ public class Converter {
 		return dto;
 	}
 
-	public ServiceRequest toServiceRequest(ServiceRequestDTO dto, int company_id){
+	public static ServiceRequest toServiceRequest(ServiceRequestDTO dto, int company_id){
 		ServiceRequest req = new ServiceRequest();
 
 		Company reqComp = new Company();
+		reqComp.setId(company_id);
 		req.setCompany(reqComp);
 
 		req.setId(dto.getId());
 		req.setName(dto.getName());
 		req.setDescription(dto.getDescription());
 		req.setStatus(Status.valueOf(dto.getStatus().toUpperCase()));
-		//req.setServiceTypes(dto.getServiceTypes());
-		//esse é um bug que fica para depois
 		return req;
 	}
 
