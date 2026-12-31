@@ -15,6 +15,7 @@ import supplygate_backend.security.JWT_security;
 import supplygate_backend.service.Converter;
 import supplygate_backend.service.company.Dashboard_service;
 import supplygate_backend.service.company.Role_service;
+import supplygate_backend.service.company.ServiceRequest_service;
 import supplygate_backend.service.company.ServiceType_service;
 import supplygate_backend.service.supplier.Supplier_service;
 
@@ -28,14 +29,17 @@ public class Company_Controller {
 	private final ServiceType_service serviceType_S;
 	private final Role_service role_S;
 	private final Supplier_service supplier_S;
+	private final ServiceRequest_service req_S;
 
 
 	public Company_Controller(ServiceType_service serviceType_S,
 							  Role_service roleS,
-							  Supplier_service supplier_S) {
+							  Supplier_service supplier_S, ServiceRequest_service req_S) {
 		this.serviceType_S = serviceType_S;
+
 		this.role_S = roleS;
 		this.supplier_S = supplier_S;
+		this.req_S = req_S;
 	}
 
 	@GetMapping("/dashboard")
@@ -173,9 +177,10 @@ public class Company_Controller {
 		return ResponseEntity.noContent().build();
 	}
 	//CONSERTAR NOME DESSA URL NO REACT/FRONT
-	@PostMapping("/service-requests")
-	public ResponseEntity<?> serviceRequests() throws SQLException {
-		return null;
+	@PostMapping("/service-requests/get-service-requests")
+	public ResponseEntity<?> getRequests(HttpServletRequest request) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		return ResponseEntity.ok(req_S.getAll(company_id));
 	}
 
 	@PostMapping("/new-supplier")
