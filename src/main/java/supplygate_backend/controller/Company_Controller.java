@@ -5,12 +5,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import supplygate_backend.models.dto.role_dto.RoleDTO;
+import supplygate_backend.models.dto.serviceRequest_dto.ServiceRequestDTO;
 import supplygate_backend.models.dto.serviceType_dto.ServiceTypeDTO;
 import supplygate_backend.models.dto.supplier_dto.SupplierDTO;
-import supplygate_backend.models.entities.Company;
-import supplygate_backend.models.entities.Role;
-import supplygate_backend.models.entities.ServiceType;
-import supplygate_backend.models.entities.Supplier;
+import supplygate_backend.models.entities.*;
 import supplygate_backend.security.JWT_security;
 import supplygate_backend.service.Converter;
 import supplygate_backend.service.company.Dashboard_service;
@@ -21,6 +19,7 @@ import supplygate_backend.service.supplier.Supplier_service;
 
 
 import java.sql.SQLException;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/company")
@@ -187,6 +186,16 @@ public class Company_Controller {
 	public ResponseEntity<?> getRequest(HttpServletRequest request, @PathVariable(name = "id") int id) throws SQLException {
 		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
 		return ResponseEntity.ok(req_S.getRequest(id, company_id));
+	}
+
+	@PostMapping("/service-requests/create-service-request")
+	public ResponseEntity<?> create_request(@RequestBody ServiceRequestDTO dto, HttpServletRequest request) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		dto.setId(0);
+		Set<Integer> typesIds = dto.getServiceTypeIds();
+		ServiceRequest req = Converter.toServiceRequest(dto, company_id);
+
+		return ResponseEntity.ok(req_S.createRequest(req, typesIds, company_id));
 	}
 
 	@PostMapping("/new-supplier")
