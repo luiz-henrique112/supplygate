@@ -183,6 +183,12 @@ public class Company_Controller {
 		return ResponseEntity.ok(req_S.getAll(company_id));
 	}
 
+@PostMapping("/service-requests/get-service-request/{id}")
+	public ResponseEntity<?> getRequest(HttpServletRequest request, @PathVariable(name = "id") int id) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		return ResponseEntity.ok(req_S.getRequest(id, company_id));
+	}
+
 	@PostMapping("/new-supplier")
 	public ResponseEntity<?> newSuplier() throws SQLException {
 		return null;
