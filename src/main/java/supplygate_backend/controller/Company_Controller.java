@@ -198,7 +198,7 @@ public class Company_Controller {
 		return ResponseEntity.ok(req_S.createRequest(req, typesIds, company_id));
 	}
 
-	@PutMapping("/service-requests/update-service-request")
+	@PutMapping("/service-requests/update-service-request/{id}")
 	public ResponseEntity<?> update_request(HttpServletRequest request,
 											@PathVariable(name="id") int id,
 											@RequestBody ServiceRequestDTO dto) throws SQLException {
@@ -207,6 +207,19 @@ public class Company_Controller {
 		ServiceRequest req = Converter.toServiceRequest(dto, company_id);
 
 		return ResponseEntity.ok(req_S.updateServiceRequest(req, company_id));
+	}
+	@PutMapping("/service-requests/delete-service-request/{id}")
+	public ResponseEntity<?> delete_request(HttpServletRequest request, @PathVariable(name="id") int id) throws SQLException {
+		int company_id = Integer.parseInt((String) request.getAttribute("company_id"));
+		Company company = new Company();
+		company.setId(company_id);
+		ServiceRequest req = new ServiceRequest();
+		req.setId(id);
+		req.setCompany(company);
+
+		req_S.deleteServiceRequest(req);
+
+		return ResponseEntity.noContent().build();
 	}
 
 	@PostMapping("/new-supplier")
